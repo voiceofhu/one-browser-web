@@ -8,7 +8,7 @@ import { toast } from '@/components/ui/toast';
 
 /**
  * Sign out of this app only (One User and the other apps stay signed in), or
- * switch account: sign out, then land on the One User account chooser.
+ * switch accounts. Web callbacks replace the old session after successful login.
  */
 export function useLogout() {
   const router = useRouter();
@@ -25,6 +25,10 @@ export function useLogout() {
       const loginUrl = switchAccount
         ? await prepareWebLoginUrl('/dashboard', true)
         : undefined;
+      if (loginUrl && !isTauriRuntime()) {
+        window.location.replace(loginUrl);
+        return;
+      }
       try {
         await logout();
       } finally {
@@ -45,7 +49,7 @@ export function useLogout() {
         http.updateTokens(null);
         await queryClient.cancelQueries();
         queryClient.clear();
-        window.location.replace(loginUrl ?? '/login?prompt=select_account');
+        window.location.replace('/login?prompt=select_account');
       }
     } catch (error) {
       toast.error(

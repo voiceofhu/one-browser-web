@@ -2,6 +2,7 @@ import { type Locale, defaultLocale, isLocale, translateText } from '@/i18n';
 import * as React from 'react';
 
 const storageKey = 'one-browser.locale';
+let volatileLocale: Locale | undefined;
 const localeChangeEvent = 'one-browser:locale-change';
 const textSources = new WeakMap<Text, TextRecord>();
 const attributeSources = new WeakMap<HTMLElement, Map<string, TextRecord>>();
@@ -28,7 +29,12 @@ export function I18nProvider({ children }: React.PropsWithChildren) {
   const originalTitle = React.useRef('');
 
   const setLocale = React.useCallback((nextLocale: Locale) => {
-    window.localStorage.setItem(storageKey, nextLocale);
+    try {
+      window.localStorage.setItem(storageKey, nextLocale);
+      volatileLocale = undefined;
+    } catch {
+      volatileLocale = nextLocale;
+    }
     window.dispatchEvent(new Event(localeChangeEvent));
   }, []);
 
@@ -119,9 +125,13 @@ function subscribeToLocale(onStoreChange: () => void) {
 }
 
 function getStoredLocale(): Locale {
-  const storedLocale = window.localStorage.getItem(storageKey);
-
-  return isLocale(storedLocale) ? storedLocale : defaultLocale;
+  if (volatileLocale) return volatileLocale;
+  try {
+    const storedLocale = window.localStorage.getItem(storageKey);
+    return isLocale(storedLocale) ? storedLocale : defaultLocale;
+  } catch {
+    return defaultLocale;
+  }
 }
 
 export function useI18n(): I18nContextValue {

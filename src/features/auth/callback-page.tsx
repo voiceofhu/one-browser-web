@@ -10,6 +10,7 @@ import {
   completeOidcLogin,
   getCurrentUser,
 } from '@/features/auth/api';
+import { notifyWebSessionChange } from '@/features/auth/login-redirect-guard';
 import { resolveErrorState } from '@/views/error/error-state';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -53,15 +54,13 @@ export function CallbackPage() {
       ...(errorDescription ? { errorDescription } : {}),
     })
       .then(async (result) => {
-        await getCurrentUser();
+        notifyWebSessionChange();
         if (isDesktopCallback(result.returnTo)) {
+          await getCurrentUser();
           const authorization = await authorizeDesktopHandoff(
             desktopHandoffState(result.returnTo),
             desktopHandoffFrom(result.returnTo),
           );
-          if (import.meta.env.DEV) {
-            console.info('[auth-deep-link]', authorization.callback_url);
-          }
           setCallbackState({
             status: 'loading',
             message: 'App 授权已完成，正在进入 Web…',
@@ -141,7 +140,7 @@ export function CallbackPage() {
           <footer className="bg-muted/40 flex flex-wrap gap-2 border-t px-3 py-2">
             <Button
               onClick={() =>
-                window.location.assign(buildWebLoginUrl('/dashboard'))
+                window.location.replace(buildWebLoginUrl('/dashboard', true))
               }
             >
               重新登录

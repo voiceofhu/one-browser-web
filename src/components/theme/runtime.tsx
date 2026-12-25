@@ -34,15 +34,23 @@ function applyTheme(theme: ResolvedTheme) {
 export function ThemeProvider({ children }: React.PropsWithChildren) {
   const [theme, setThemeState] = React.useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'system';
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemeMode(stored) ? stored : 'system';
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return isThemeMode(stored) ? stored : 'system';
+    } catch {
+      return 'system';
+    }
   });
   const [resolvedTheme, setResolvedTheme] = React.useState<ResolvedTheme>(() =>
     typeof window === 'undefined' ? 'dark' : resolveTheme(theme),
   );
 
   const setTheme = React.useCallback((nextTheme: ThemeMode) => {
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Continue with the theme in this tab.
+    }
     setThemeState(nextTheme);
   }, []);
 

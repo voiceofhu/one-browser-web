@@ -255,6 +255,16 @@ export function LoginPage({ authManaged = false }: LoginPageProps) {
   const [countdown, setCountdown] = React.useState(AUTO_LOGIN_SECONDS);
   const autoRedirecting = sessionChecked && autoLogin && countdown === 0;
   React.useEffect(() => {
+    if (isDesktop) return;
+    const resume = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      setOpening(false);
+      setAutoLoginAllowed(false);
+    };
+    window.addEventListener('pageshow', resume);
+    return () => window.removeEventListener('pageshow', resume);
+  }, [isDesktop]);
+  React.useEffect(() => {
     if (!sessionChecked || !autoLogin || countdown === 0) return;
     const timer = window.setTimeout(() => setCountdown((n) => n - 1), 1000);
     return () => window.clearTimeout(timer);
