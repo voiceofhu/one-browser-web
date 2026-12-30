@@ -1,7 +1,7 @@
 {
   "name": "one-browser-web",
   "appName": "One Browser",
-  "version": "26.1229.1526",
+  "version": "26.1231.346",
   "private": true,
   "type": "module",
   "scripts": {
