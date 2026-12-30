@@ -142,7 +142,7 @@ function remoteEnvironmentToProfileRequest(
     remark: environment.remark,
     groupId: environment.group_key,
     tags: [],
-    tabs: [],
+    tabs: environment.tabs ?? [],
     mode: normalizeProfileMode(environment.mode),
     proxyId: null,
     // Replaced with the launch proxy returned by the open call.

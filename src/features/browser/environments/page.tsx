@@ -1,3 +1,4 @@
+import { TablePagination } from '@/components/table-pagination';
 import { AnimatedSegmentedTabs } from '@/components/ui/animated-segmented-tabs';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/features/auth/auth-gate';
@@ -35,6 +36,7 @@ import { useRemoteProxiesQuery } from '../remote-proxies/queries';
 import { useRuntimeQuery } from '../runtime/queries';
 import { useEnvironmentColumns } from './components/environment-columns';
 import { RemoteEnvironmentEditorDialog } from './components/environment-editor-dialog';
+import { EnvironmentImportButton } from './components/environment-import-dialog';
 import {
   DeleteEnvironmentsConfirmDialog,
   EnvironmentBulkActions,
@@ -56,6 +58,7 @@ export function RemoteEnvironmentsPage() {
   const teamsQuery = useRemoteTeamsQuery({ page_size: 100 });
   const teams = teamsQuery.data?.list ?? [];
   const [selectedTeamId] = useSelectedRemoteTeamId(teams);
+  const selectedTeam = teams.find((team) => team.team_id === selectedTeamId);
   const canListEnvironmentsInAnyTeam = hasAnyTeamPermission(
     access,
     'browser:environment:list',
@@ -106,19 +109,30 @@ export function RemoteEnvironmentsPage() {
     React.useState<BrowserStatusFilter>('all');
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
+  const scope = JSON.stringify([selectedTeamId, search.trim(), statusFilter]);
+  const [pagination, setPagination] = React.useState({ scope, page: 1 });
+  const page = pagination.scope === scope ? pagination.page : 1;
   const listParams = React.useMemo(
     () => ({
+      page,
       page_size: 100,
       keyword: search.trim() || undefined,
       status: statusFilter === 'all' ? undefined : statusFilter,
       team_id: selectedTeamId ?? undefined,
     }),
-    [search, selectedTeamId, statusFilter],
+    [page, search, selectedTeamId, statusFilter],
   );
   const environmentsQuery = useRemoteEnvironmentsQuery(
     listParams,
     canListEnvironments && Boolean(selectedTeamId),
   );
+  const total = environmentsQuery.data?.total;
+  const lastPage = total === undefined
+    ? page
+    : Math.max(1, Math.ceil(total / listParams.page_size));
+  if (pagination.scope !== scope || page > lastPage) {
+    setPagination({ scope, page: Math.min(page, lastPage) });
+  }
   const serverEnvironments = React.useMemo(
     () => environmentsQuery.data?.list ?? [],
     [environmentsQuery.data?.list],
@@ -283,6 +297,14 @@ export function RemoteEnvironmentsPage() {
               onRefresh={environmentsQuery.refetch}
               successMessage="环境列表已刷新"
             />
+            {canCreateEnvironment && selectedTeam && (
+              <EnvironmentImportButton
+                key={selectedTeam.team_id}
+                teamId={selectedTeam.team_id}
+                teamName={selectedTeam.team_name}
+                canListProxies={canListProxies}
+              />
+            )}
             {canCreateEnvironment ? (
               <Button size="sm" onClick={() => void actions.openEditor(null)}>
                 <HugeiconsIcon
@@ -339,6 +361,20 @@ export function RemoteEnvironmentsPage() {
           onColumnVisibilityChange={setColumnVisibility}
         />
       </div>
+
+      {total !== undefined && total > listParams.page_size && (
+        <TablePagination
+          total={total}
+          currentPage={page}
+          pageSize={listParams.page_size}
+          isUpdating={environmentsQuery.isFetching}
+          onPageChange={(nextPage) => {
+            actions.clearSelection();
+            setGroupFilter(groupFilterAll);
+            setPagination({ scope, page: nextPage });
+          }}
+        />
+      )}
 
       {canSelectEnvironments && actions.selectedEnvironments.length ? (
         <EnvironmentBulkActions

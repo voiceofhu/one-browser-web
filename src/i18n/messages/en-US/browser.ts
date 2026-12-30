@@ -13,6 +13,68 @@ export const browserMessages = {
   新增环境: 'New environment',
   新建环境: 'New environment',
   编辑环境: 'Edit environment',
+  导入: 'Import',
+  导入环境: 'Import environments',
+  导入到团队: 'Team',
+  '只新建环境，不覆盖已有数据': 'Only new environments will be created',
+  浏览器环境: 'Browser environments',
+  紫鸟: 'Ziniao',
+  正在读取文件并检查重复环境: 'Reading file and checking for duplicates',
+  '选择紫鸟、AdsPower 导出文件': 'Choose a Ziniao or AdsPower export',
+  'XLSX、CSV、TSV 或 TXT，最多 10 MB、2000 条':
+    'XLSX, CSV, TSV or TXT up to 10 MB and 2,000 rows',
+  '紫鸟请保留账号名称或店铺名称，AdsPower 请保留 name 或 acc_id。':
+    'Include an account or store name for Ziniao, or name or acc_id for AdsPower.',
+  'Excel 读取首个非空可见工作表。文本支持带表头的列表和 AdsPower 的 key=value 格式。':
+    'Excel uses the first visible sheet with data. Text files can contain a header row or AdsPower key=value entries.',
+  '可导入编号、名称、分组、备注、首次打开的网址、UA 和分辨率。代理只匹配团队已保存的配置。':
+    'Imports the number, name, group, notes, first-launch URLs, user agent and resolution. Only saved team proxies can be matched.',
+  '文件在本机解析，仅提交所选环境配置。不会导入密码、Cookie 或二次验证密钥。':
+    'Files are read locally. Only selected settings are sent. Passwords, cookies and two-factor keys are excluded.',
+  更换文件: 'Choose another file',
+  已导入: 'Imported',
+  已跳过: 'Skipped',
+  失败: 'Failed',
+  '个环境未匹配到代理，导入后将停用。可在下方选择团队代理或明确使用本机网络。':
+    'will be disabled because no proxy matched. Choose a team proxy or the local network below.',
+  全选可导入环境: 'Select all available environments',
+  行号: 'Row',
+  首次打开的网址: 'First-launch URLs',
+  '每行一个网址，仅在本机首次启动环境时打开':
+    'One URL per line. Opens on the first launch on this device.',
+  '首次打开的网址不能超过 20 个': 'Enter up to 20 first-launch URLs',
+  '请使用不含账号密码的 HTTP 或 HTTPS 网址，每个最多 2048 个字符':
+    'Use HTTP or HTTPS URLs without credentials, up to 2,048 characters each',
+  '停用，待配置代理': 'Disable until configured',
+  本机网络: 'Local network',
+  当前行完成后停止: 'Stop after this row',
+  完成: 'Done',
+  正在导入: 'Importing',
+  导入所选: 'Import selected',
+  待导入: 'Ready',
+  未选择: 'Not selected',
+  '请选择 XLSX、CSV、TSV 或 TXT 文件': 'Choose an XLSX, CSV, TSV or TXT file',
+  '文件大小不能超过 10 MB': 'File size cannot exceed 10 MB',
+  文件中没有可读取的数据: 'No readable data in this file',
+  '文件无法解析，请检查格式或重新导出': 'Check the file format or export the file again',
+  '一次最多导入 2000 条环境，请拆分文件': 'Split the file into batches of up to 2,000 environments',
+  '文件列数超过 256 列': 'File exceeds 256 columns',
+  '工作簿内容过大，请拆分文件': 'Split this large workbook into smaller files',
+  '请用至少六个星号分隔 TXT 中的不同环境':
+    'Separate environments in TXT files with at least six asterisks',
+  '未识别环境表头，请导出环境名称、账号名称或店铺名称列':
+    'Include a column for the environment, account or store name',
+  表头下没有可导入的环境: 'No environments below the header',
+  '无法读取团队环境或代理，请稍后重试':
+    'Could not load team environments or proxies. Try again later.',
+  列数与表头不一致: 'Column count differs from the header',
+  缺少名称和编号: 'Missing name and number',
+  请修改保留的分组名: 'Choose a different group name. This name is reserved.',
+  '名称、编号、分组或备注过长': 'Name, number, group or notes exceed the limit',
+  环境重复: 'Duplicate environment',
+  'UA 格式无效': 'Invalid user agent',
+  请检查登录状态和创建权限: 'Check your sign-in status and permission to create environments',
+  '创建失败，请检查配置后重试': 'Could not create environment. Check the settings and retry.',
   '删除这个环境？': 'Delete this environment?',
   '将删除这个环境。此操作不可撤销。':
     'This environment will be deleted. This action cannot be undone.',

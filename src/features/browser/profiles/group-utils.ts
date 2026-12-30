@@ -6,7 +6,7 @@ const groupAliases: Record<string, string> = {
 export function normalizeProfileGroup(value?: string | null) {
   const trimmed = value?.trim() ?? '';
 
-  return groupAliases[trimmed] ?? trimmed;
+  return Object.hasOwn(groupAliases, trimmed) ? groupAliases[trimmed] : trimmed;
 }
 
 export function buildProfileGroupOptions(

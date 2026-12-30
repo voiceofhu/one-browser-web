@@ -140,7 +140,7 @@ export function useRemoteEnvironmentRuntimeMutation() {
   });
 }
 
-function invalidateEnvironments(
+export function invalidateEnvironments(
   queryClient: ReturnType<typeof useQueryClient>,
 ) {
   void queryClient.invalidateQueries({

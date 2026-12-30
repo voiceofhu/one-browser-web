@@ -85,6 +85,7 @@ export function duplicateEnvironmentPayload(
     proxy_id: record.proxy_id,
     owner_member_id: record.owner_member_id,
     remark: record.remark,
+    tabs: record.tabs,
     fingerprint_config: record.fingerprint_config ?? undefined,
     advanced: record.advanced ?? undefined,
   };

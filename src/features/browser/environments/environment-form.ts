@@ -3,9 +3,58 @@ import type {
   ProfileAdvancedConfig,
   ProfileConfig,
 } from '../contracts';
-import { profileToForm } from '../profile-editor/form';
-import { emptyForm, profileModeOptions } from '../profile-editor/types';
-import type { RemoteEnvironmentResource } from './types';
+import {
+  formToPayload,
+  generatedProfileId,
+  profileToForm,
+} from '../profile-editor/form';
+import {
+  type ProfileEditorForm,
+  emptyForm,
+  profileModeOptions,
+} from '../profile-editor/types';
+import type {
+  RemoteEnvironmentPayload,
+  RemoteEnvironmentResource,
+} from './types';
+
+export function environmentFormToPayload(
+  values: ProfileEditorForm,
+  teamId: number,
+): RemoteEnvironmentPayload {
+  const payload = formToPayload(values);
+  const key = payload.profileId || generatedProfileId(values);
+  return {
+    team_id: teamId,
+    environment_key: key,
+    environment_no: payload.profileNo,
+    name: payload.name || key,
+    group_key: payload.groupId,
+    mode: payload.mode,
+    proxy_id: remoteProxyId(payload.proxyId),
+    remark: payload.remark,
+    tabs: payload.tabs,
+    fingerprint_config: payload.fingerprintConfig,
+    advanced: payload.advanced,
+  };
+}
+
+export function startupTabsError(tabs: string[]) {
+  if (tabs.length > 20) return '首次打开的网址不能超过 20 个';
+  for (const value of tabs) {
+    const authority = /^https?:\/\/([^/?#]+)/i.exec(value)?.[1];
+    if (
+      !authority ||
+      authority.includes('@') ||
+      /[\s\\\p{Cc}]/u.test(value) ||
+      value.length > 4096 ||
+      Array.from(value).length > 2048 ||
+      !URL.canParse(value)
+    ) {
+      return '请使用不含账号密码的 HTTP 或 HTTPS 网址，每个最多 2048 个字符';
+    }
+  }
+}
 
 export function remoteEnvironmentToForm(
   record: RemoteEnvironmentResource | null,
@@ -21,7 +70,7 @@ export function remoteEnvironmentToForm(
     remark: record.remark,
     groupId: record.group_key,
     tags: [],
-    tabs: [],
+    tabs: record.tabs ?? [],
     mode: normalizedProfileMode(record.mode),
     proxyId: record.proxy_id ? String(record.proxy_id) : null,
     proxyConfig: null,

@@ -53,6 +53,7 @@ export type RemoteEnvironmentFingerprintConfig = Partial<FingerprintConfig>;
 
 export interface RemoteEnvironmentResource extends RemoteEnvironmentListItem {
   remark: string;
+  tabs?: string[];
   fingerprint_config?: RemoteEnvironmentFingerprintConfig | null;
   advanced?: Partial<ProfileAdvancedConfig> | null;
 }
@@ -101,6 +102,7 @@ export interface RemoteEnvironmentPayload {
   proxy_id?: number | null;
   owner_member_id?: number | null;
   remark?: string;
+  tabs?: string[];
   fingerprint_config?: RemoteEnvironmentFingerprintConfig;
   advanced?: Partial<ProfileAdvancedConfig>;
 }

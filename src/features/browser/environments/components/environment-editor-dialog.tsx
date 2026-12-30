@@ -9,7 +9,7 @@ import {
 } from '@/components/responsive-dialog';
 import { Collapsible } from '@/components/ui/collapsible';
 import { DialogActionButton } from '@/components/ui/dialog-action-button';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -37,14 +37,17 @@ import {
   fallbackFingerprintDefaults,
   readSystemFingerprintDefaults,
 } from '../../profile-editor/fingerprint-defaults';
-import { formToPayload, generatedProfileId } from '../../profile-editor/form';
 import { randomFingerprintPatch } from '../../profile-editor/random-fingerprint';
 import { SummaryPanel } from '../../profile-editor/summary-panel';
 import { type ProfileEditorForm, emptyForm } from '../../profile-editor/types';
 import { profileEditorSchema } from '../../profile-editor/validation';
 import type { RemoteProxyResource } from '../../remote-proxies/types';
 import { listChromiumVersions } from '../../status/api';
-import { remoteEnvironmentToForm, remoteProxyId } from '../environment-form';
+import {
+  environmentFormToPayload,
+  remoteEnvironmentToForm,
+  startupTabsError,
+} from '../environment-form';
 import type {
   RemoteEnvironmentPayload,
   RemoteEnvironmentResource,
@@ -229,27 +232,21 @@ export function RemoteEnvironmentEditorDialog({
       return;
     }
 
-    const payload = formToPayload(values);
-    const environmentKey =
-      payload.profileId.trim() || generatedProfileId(values);
-    const proxyId = remoteProxyId(payload.proxyId);
+    const payload = environmentFormToPayload(values, targetTeamId);
+    const message = startupTabsError(payload.tabs ?? []);
+    if (message) {
+      profileForm.setError('tabs', { message });
+      toast.error(message);
+      return;
+    }
 
     onSubmit({
-      team_id: targetTeamId,
-      environment_key: environmentKey,
-      environment_no: payload.profileNo,
-      name: payload.name || environmentKey,
-      group_key: payload.groupId,
+      ...payload,
       chromium_version:
         chromiumVersion === FOLLOW_LATEST_CHROMIUM_VERSION
           ? null
           : chromiumVersion,
-      mode: payload.mode,
       status: record?.status ?? '0',
-      proxy_id: proxyId,
-      remark: payload.remark,
-      fingerprint_config: payload.fingerprintConfig,
-      advanced: payload.advanced,
     });
   }
 
@@ -353,6 +350,23 @@ export function RemoteEnvironmentEditorDialog({
                 form={form}
                 updateField={updateField}
               />
+
+              <Field data-invalid={Boolean(formState.errors.tabs)}>
+                <FieldLabel htmlFor="remote-env-tabs">首次打开的网址</FieldLabel>
+                <Textarea
+                  id="remote-env-tabs"
+                  className="min-h-16 resize-y"
+                  value={form.tabs}
+                  placeholder="每行一个网址，仅在本机首次启动环境时打开"
+                  disabled={isSaving}
+                  aria-invalid={Boolean(formState.errors.tabs)}
+                  onChange={(event) => {
+                    profileForm.clearErrors('tabs');
+                    updateField('tabs', event.target.value);
+                  }}
+                />
+                <FieldError errors={[formState.errors.tabs]} />
+              </Field>
 
               <CookieField
                 error={formState.errors.cookies}
