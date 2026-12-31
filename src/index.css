@@ -50,6 +50,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --text-color-primary: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -66,8 +69,8 @@
 :root {
   --app-radius: 0.6rem;
   --dialog-radius: calc(var(--radius) * 1.4);
-  --theme-color-default: oklch(0.5645 0.163 253.27);
-  --theme-color-default-foreground: oklch(0.985 0 0);
+  --theme-color-default: #0071e3;
+  --theme-color-default-foreground: #fff;
   --theme-color-zinc: oklch(0.37 0.013 285.81);
   --theme-color-zinc-foreground: oklch(0.985 0 0);
   --theme-color-red: oklch(0.55 0.22 27.33);
@@ -78,8 +81,8 @@
   --theme-color-orange-foreground: oklch(0.985 0 0);
   --theme-color-green: oklch(0.516 0.15 150.07);
   --theme-color-green-foreground: oklch(0.985 0 0);
-  --theme-color-blue: oklch(0.546 0.245 262.88);
-  --theme-color-blue-foreground: oklch(0.985 0 0);
+  --theme-color-blue: #0071e3;
+  --theme-color-blue-foreground: #fff;
   --theme-color-yellow: oklch(0.666 0.179 58.32);
   --theme-color-yellow-foreground: oklch(0.145 0 0);
   --theme-color-violet: oklch(0.541 0.245 293.01);
@@ -87,7 +90,10 @@
   --theme-primary: var(--theme-color-default);
   --theme-primary-foreground: var(--theme-color-default-foreground);
   --primary: var(--theme-primary);
+  --primary-hover: #0076df;
+  --primary-active: #006edb;
   --primary-foreground: var(--theme-primary-foreground);
+  --primary-text: #0066cc;
   --success: oklch(0.5234 0.135 144.17);
   --destructive: oklch(0.568 0.2 26.41);
   --destructive-foreground: oklch(0.985 0 0);
@@ -111,8 +117,8 @@ html.platform-other {
 }
 
 .dark {
-  --theme-color-default: oklch(0.5645 0.163 253.27);
-  --theme-color-default-foreground: oklch(0.985 0 0);
+  --theme-color-default: #0071e3;
+  --theme-color-default-foreground: #fff;
   --theme-color-zinc: oklch(0.705 0.015 286.07);
   --theme-color-zinc-foreground: oklch(0.145 0 0);
   --theme-color-red: oklch(0.704 0.191 22.22);
@@ -123,14 +129,17 @@ html.platform-other {
   --theme-color-orange-foreground: oklch(0.145 0 0);
   --theme-color-green: oklch(0.62 0.16 150.07);
   --theme-color-green-foreground: oklch(0.145 0 0);
-  --theme-color-blue: oklch(0.707 0.165 254.62);
-  --theme-color-blue-foreground: oklch(0.145 0 0);
+  --theme-color-blue: #2997ff;
+  --theme-color-blue-foreground: #000;
   --theme-color-yellow: oklch(0.769 0.188 70.08);
   --theme-color-yellow-foreground: oklch(0.145 0 0);
   --theme-color-violet: oklch(0.64 0.2 293.01);
   --theme-color-violet-foreground: oklch(0.145 0 0);
   --primary: var(--theme-primary);
+  --primary-hover: #0076df;
+  --primary-active: #006edb;
   --primary-foreground: var(--theme-primary-foreground);
+  --primary-text: #2997ff;
   --success: oklch(0.5234 0.135 144.17);
   --destructive: oklch(0.568 0.2 26.41);
   --destructive-foreground: oklch(0.985 0 0);

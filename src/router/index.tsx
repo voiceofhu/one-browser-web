@@ -1,4 +1,5 @@
 import { AppLoading } from '@/components/app-loading';
+import { RouteLoading } from '@/components/route-loading';
 import {
   RouteProgress,
   RouteProgressPending,
@@ -138,14 +139,5 @@ function DashboardLayout() {
         </AppErrorBoundary>
       </DashboardShell>
     </AuthGate>
-  );
-}
-
-function RouteLoading() {
-  return (
-    <>
-      <RouteProgressPending />
-      <AppLoading className="bg-card min-h-0" />
-    </>
   );
 }
