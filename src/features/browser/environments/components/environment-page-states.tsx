@@ -62,10 +62,10 @@ export function EnvironmentBulkActions({
   }
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-12 flex justify-center px-4 md:left-(--sidebar-width)">
-      <div className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg border bg-popover p-2 text-popover-foreground shadow-lg">
+      <div className="bg-popover text-popover-foreground pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg border p-2 shadow-lg">
         <Badge
           variant="outline"
-          className="h-6 rounded-md bg-muted/40 px-2.5 text-xs"
+          className="bg-muted/40 h-6 rounded-md px-2.5 text-xs"
         >
           <span className="font-semibold tabular-nums">{selectedCount}</span>
           <span className="text-muted-foreground">已选</span>

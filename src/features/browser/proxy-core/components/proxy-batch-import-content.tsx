@@ -72,14 +72,14 @@ export function ProxyBatchImportContent({
   validCount: number;
 }) {
   return (
-    <ResponsiveDialogBody className="flex flex-col gap-3 bg-muted/10">
-      <div className="overflow-hidden rounded-lg border border-border bg-card">
-        <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/20 px-3 py-2">
+    <ResponsiveDialogBody className="bg-muted/10 flex flex-col gap-3">
+      <div className="border-border bg-card overflow-hidden rounded-lg border">
+        <div className="border-border/60 bg-muted/20 flex min-h-10 flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
           <div className="flex items-center gap-2 text-sm font-medium">
             <HugeiconsIcon
               icon={FileImportIcon}
               strokeWidth={2}
-              className="size-4 text-muted-foreground"
+              className="text-muted-foreground size-4"
             />
             代理
           </div>
@@ -131,10 +131,10 @@ export function ProxyBatchImportContent({
               .slice(0, 4)
               .map((item) => `${item}{备注}`)
               .join('\n')}
-            className="h-full min-h-36 resize-none rounded-none border-0 bg-background p-3 font-mono text-xs/relaxed shadow-none focus-visible:ring-0"
+            className="bg-background h-full min-h-36 resize-none rounded-none border-0 p-3 font-mono text-xs/relaxed shadow-none focus-visible:ring-0"
           />
-          <div className="border-t border-border/60 bg-muted/10 p-3 text-xs/relaxed text-muted-foreground md:border-l md:border-t-0">
-            <div className="mb-2 font-medium text-foreground">提示</div>
+          <div className="border-border/60 bg-muted/10 text-muted-foreground border-t p-3 text-xs/relaxed md:border-t-0 md:border-l">
+            <div className="text-foreground mb-2 font-medium">提示</div>
             <div className="flex flex-col gap-1">
               <p>未写协议时会使用右上角选择的类型。</p>
               <p>支持 HTTP、HTTPS、Socks5，每次最多导入 500 条。</p>
@@ -144,7 +144,7 @@ export function ProxyBatchImportContent({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/10 px-3 py-2">
+        <div className="border-border/60 bg-muted/10 flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2">
           <div className="flex flex-wrap items-center gap-2">
             <StatPill label="待检" value={uncheckedCount} status="unchecked" />
             <StatPill label="有效" value={validCount} status="valid" />
@@ -164,7 +164,7 @@ export function ProxyBatchImportContent({
         </div>
       </div>
 
-      <div className="min-h-44 overflow-hidden rounded-lg border border-border bg-card">
+      <div className="border-border bg-card min-h-44 overflow-hidden rounded-lg border">
         <Table>
           <TableHeader className="bg-muted/25">
             <TableRow className="hover:bg-muted/25">
@@ -182,10 +182,10 @@ export function ProxyBatchImportContent({
                 <TableRow key={`${row.lineNo}:${row.raw}`} className="h-12">
                   <TableCell className="min-w-56 py-2">
                     <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-mono text-foreground">
+                      <span className="text-foreground font-mono">
                         {row.type}://{proxyAddress(row.host, row.port)}
                       </span>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-muted-foreground text-xs">
                         第 {row.lineNo} 行
                       </span>
                     </div>
@@ -252,8 +252,8 @@ function StatPill({
 }) {
   const meta = statusMeta[status];
   return (
-    <div className="flex items-center gap-2 rounded-md border border-border/70 bg-background px-2 py-1">
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+    <div className="border-border/70 bg-background flex items-center gap-2 rounded-md border px-2 py-1">
+      <span className="text-muted-foreground text-xs font-medium">{label}</span>
       <Badge
         variant="outline"
         className={cn('min-w-7 justify-center', meta.countClassName)}

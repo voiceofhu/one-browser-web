@@ -128,7 +128,11 @@ export function RemoteTeamRequiredState({
 }) {
   if (isLoading) {
     return (
-      <div className="grid min-h-full place-items-center bg-card text-muted-foreground" role="status" aria-label="团队加载中">
+      <div
+        className="bg-card text-muted-foreground grid min-h-full place-items-center"
+        role="status"
+        aria-label="团队加载中"
+      >
         <Spinner />
       </div>
     );
@@ -143,7 +147,9 @@ export function RemoteTeamRequiredState({
           <EmptyMedia variant="icon">
             <HugeiconsIcon icon={UserGroupIcon} strokeWidth={2} />
           </EmptyMedia>
-          <Badge variant="outline" className="font-mono">{state.code}</Badge>
+          <Badge variant="outline" className="font-mono">
+            {state.code}
+          </Badge>
           <EmptyTitle>团队：{state.title}</EmptyTitle>
           <EmptyDescription>{state.description}</EmptyDescription>
         </EmptyHeader>
@@ -153,7 +159,13 @@ export function RemoteTeamRequiredState({
           </Alert>
           <div className="flex flex-wrap justify-center gap-2">
             {onRetry ? (
-              <Button type="button" size="sm" variant="outline" disabled={isRetrying} onClick={onRetry}>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={isRetrying}
+                onClick={onRetry}
+              >
                 {isRetrying ? '重试中' : '重新加载'}
               </Button>
             ) : null}
@@ -198,7 +210,9 @@ export function RemotePermissionRequiredState({
         <EmptyMedia variant="icon">
           <HugeiconsIcon icon={ShieldUserIcon} strokeWidth={2} />
         </EmptyMedia>
-        <Badge variant="outline" className="font-mono">403</Badge>
+        <Badge variant="outline" className="font-mono">
+          403
+        </Badge>
         <EmptyTitle>{title}</EmptyTitle>
         <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>

@@ -28,9 +28,7 @@ export function AppLoading({
         className="size-[5.5rem] object-contain select-none"
       />
       <h1 className="text-base font-semibold">One Browser</h1>
-      <SweepShine className="text-muted-foreground text-sm">
-        {label}
-      </SweepShine>
+      <SweepShine className="text-muted-foreground text-sm">{label}</SweepShine>
     </div>
   );
 }

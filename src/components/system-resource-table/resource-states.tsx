@@ -18,7 +18,11 @@ import {
 } from '@/components/ui/table';
 import { resolveErrorState } from '@/views/error/error-state';
 
-export function ResourceTableLoading({ columnCount = 5 }: { columnCount?: number }) {
+export function ResourceTableLoading({
+  columnCount = 5,
+}: {
+  columnCount?: number;
+}) {
   const columns = Array.from({ length: columnCount }, (_, index) => index);
 
   return (
@@ -34,7 +38,11 @@ export function ResourceTableLoading({ columnCount = 5 }: { columnCount?: number
       </TableHeader>
       <TableBody>
         {Array.from({ length: 6 }, (_, index) => (
-          <TableRow key={index} aria-hidden="true" className="hover:bg-transparent">
+          <TableRow
+            key={index}
+            aria-hidden="true"
+            className="hover:bg-transparent"
+          >
             {columns.map((column) => (
               <TableCell key={column} className="h-10 py-1.5">
                 <Skeleton className="h-3 w-3/4 max-w-32 rounded-sm" />
@@ -61,14 +69,21 @@ export function ResourceError({
   return (
     <Empty className="min-h-56 rounded-none px-4 py-8">
       <EmptyHeader className="gap-1.5">
-        <span className="text-muted-foreground font-mono text-[11px]">{state.code}</span>
+        <span className="text-muted-foreground font-mono text-[11px]">
+          {state.code}
+        </span>
         <EmptyTitle className="text-sm">{state.title}</EmptyTitle>
         <EmptyDescription>{state.description}</EmptyDescription>
         <p className="text-muted-foreground text-xs">{state.hint}</p>
       </EmptyHeader>
       <EmptyContent className="flex-row flex-wrap justify-center gap-2">
         {onRetry ? (
-          <Button size="sm" variant="outline" disabled={isRetrying} onClick={onRetry}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={isRetrying}
+            onClick={onRetry}
+          >
             {isRetrying ? '重试中' : '重新加载'}
           </Button>
         ) : null}

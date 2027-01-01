@@ -113,7 +113,7 @@ export function useRoleColumns({
         accessorKey: 'updated_at',
         header: '最近更新',
         cell: ({ row }) => (
-          <span className="text-xs text-muted-foreground">
+          <span className="text-muted-foreground text-xs">
             {formatDisplayDateTime(
               row.original.updated_at || row.original.created_at,
             )}
@@ -157,7 +157,7 @@ function RoleNameCell({ record }: { record: RemoteTeamRoleResource }) {
   return (
     <div className="flex min-w-0 items-baseline gap-2">
       <span className="truncate text-xs font-medium">{record.role_name}</span>
-      <span className="truncate font-mono text-[0.625rem] text-muted-foreground">
+      <span className="text-muted-foreground truncate font-mono text-[0.625rem]">
         {record.role_key}
       </span>
     </div>

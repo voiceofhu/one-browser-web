@@ -83,7 +83,7 @@ export function ResponsiveDialogContent({
     return (
       <DrawerContent
         className={cn(
-          'gap-0 overflow-hidden rounded-t-[var(--dialog-radius)] border bg-popover p-0 shadow-none before:hidden data-[vaul-drawer-direction=bottom]:max-h-[90dvh] [&>div:first-child]:mt-2',
+          'bg-popover gap-0 overflow-hidden rounded-t-[var(--dialog-radius)] border p-0 shadow-none before:hidden data-[vaul-drawer-direction=bottom]:max-h-[90dvh] [&>div:first-child]:mt-2',
           className,
         )}
       >
@@ -114,7 +114,7 @@ export function ResponsiveDialogHeader({
     return (
       <DrawerHeader
         className={cn(
-          'shrink-0 gap-0.5 bg-muted/50 px-3 py-2 pr-12 text-left',
+          'bg-muted/50 shrink-0 gap-0.5 px-3 py-2 pr-12 text-left',
           className,
           'border-b',
         )}
@@ -127,7 +127,7 @@ export function ResponsiveDialogHeader({
   return (
     <DialogHeader
       className={cn(
-        'shrink-0 gap-0.5 bg-muted/50 px-3 py-2 pr-12',
+        'bg-muted/50 shrink-0 gap-0.5 px-3 py-2 pr-12',
         className,
         'border-b',
       )}
@@ -172,7 +172,9 @@ export function ResponsiveDialogBody({
   children,
 }: React.ComponentProps<'div'>) {
   return (
-    <div className={cn('min-h-0 flex-1 overflow-y-auto px-3 py-2.5', className)}>
+    <div
+      className={cn('min-h-0 flex-1 overflow-y-auto px-3 py-2.5', className)}
+    >
       {children}
     </div>
   );
@@ -187,11 +189,7 @@ export function ResponsiveDialogFooter({
   if (isMobile) {
     return (
       <DrawerFooter
-        className={cn(
-          'shrink-0 bg-muted/50 px-3 py-2',
-          className,
-          'border-t',
-        )}
+        className={cn('bg-muted/50 shrink-0 px-3 py-2', className, 'border-t')}
       >
         {children}
       </DrawerFooter>
@@ -200,7 +198,7 @@ export function ResponsiveDialogFooter({
 
   return (
     <DialogFooter
-      className={cn('shrink-0 bg-muted/50 px-3 py-2', className, 'border-t')}
+      className={cn('bg-muted/50 shrink-0 px-3 py-2', className, 'border-t')}
     >
       {children}
     </DialogFooter>

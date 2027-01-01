@@ -166,7 +166,7 @@ export function BrowserAssetUploadDialog({
           onSubmit={form.handleSubmit(handleSubmit)}
           className="flex max-h-[86svh] min-h-0 flex-col"
         >
-          <DialogHeader className="gap-0.5 bg-muted/50 px-4 py-2 pr-12 text-left">
+          <DialogHeader className="bg-muted/50 gap-0.5 px-4 py-2 pr-12 text-left">
             <DialogTitle className="text-sm font-semibold">
               上传安装包
             </DialogTitle>
@@ -371,7 +371,7 @@ export function BrowserAssetUploadDialog({
             </FieldGroup>
           </div>
 
-          <DialogFooter className="mx-0 mb-0 shrink-0 rounded-b-xl bg-muted/50 px-4 py-2">
+          <DialogFooter className="bg-muted/50 mx-0 mb-0 shrink-0 rounded-b-xl px-4 py-2">
             <DialogActionButton
               type="button"
               action="cancel"

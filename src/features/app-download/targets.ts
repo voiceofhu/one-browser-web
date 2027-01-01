@@ -54,10 +54,7 @@ export function targetKey(target: AppDownloadTarget) {
   return `${target.platform}:${target.arch}`;
 }
 
-export function sameTarget(
-  left: AppDownloadTarget,
-  right: AppDownloadTarget,
-) {
+export function sameTarget(left: AppDownloadTarget, right: AppDownloadTarget) {
   return left.platform === right.platform && left.arch === right.arch;
 }
 

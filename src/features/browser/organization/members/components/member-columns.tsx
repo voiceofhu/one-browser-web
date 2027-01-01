@@ -296,7 +296,7 @@ function MemberNameCell({ record }: { record: RemoteMemberResource }) {
       </Avatar>
       <div className="min-w-0">
         <div className="truncate font-medium">{displayName}</div>
-        <div className="truncate text-xs text-muted-foreground">
+        <div className="text-muted-foreground truncate text-xs">
           {record.user_name}
         </div>
       </div>
@@ -309,7 +309,7 @@ function MemberContactCell({ record }: { record: RemoteMemberResource }) {
     <div className="flex min-w-0 flex-col gap-0.5">
       <span className="truncate">{record.email || '-'}</span>
       {record.phone_number ? (
-        <span className="truncate text-xs text-muted-foreground">
+        <span className="text-muted-foreground truncate text-xs">
           {record.phone_number}
         </span>
       ) : null}

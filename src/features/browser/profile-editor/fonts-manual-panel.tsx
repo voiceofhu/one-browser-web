@@ -94,12 +94,12 @@ export function FontsManualPanel({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-dashed border-border/70 bg-muted/20 p-1.5">
-        <div className="inline-flex h-7 items-center justify-start gap-1.5 rounded-md bg-muted px-2 text-xs font-medium text-foreground">
+      <div className="border-border/70 bg-muted/20 flex flex-wrap items-center gap-1.5 rounded-md border border-dashed p-1.5">
+        <div className="bg-muted text-foreground inline-flex h-7 items-center justify-start gap-1.5 rounded-md px-2 text-xs font-medium">
           <span>系统字体: {systemLabel}</span>
         </div>
 
-        <div className="flex h-7 overflow-hidden rounded-md border border-border bg-background">
+        <div className="border-border bg-background flex h-7 overflow-hidden rounded-md border">
           <Button
             type="button"
             variant="ghost"
@@ -143,14 +143,14 @@ export function FontsManualPanel({
               placeholder="搜索字体..."
               onChange={(event) => setQuery(event.target.value)}
             />
-            <ScrollArea className="h-72 rounded-md border border-border/70">
+            <ScrollArea className="border-border/70 h-72 rounded-md border">
               <div className="flex flex-col p-2">
                 {filteredFonts.length > 0 ? (
                   filteredFonts.map((font) => (
                     <label
                       key={font}
                       className={cn(
-                        'flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm hover:bg-muted/60',
+                        'hover:bg-muted/60 flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-sm',
                         selectedFontSet.has(font) && 'bg-muted/50',
                       )}
                     >
@@ -164,7 +164,7 @@ export function FontsManualPanel({
                     </label>
                   ))
                 ) : (
-                  <div className="px-2 py-8 text-center text-sm text-muted-foreground">
+                  <div className="text-muted-foreground px-2 py-8 text-center text-sm">
                     没有匹配的字体
                   </div>
                 )}

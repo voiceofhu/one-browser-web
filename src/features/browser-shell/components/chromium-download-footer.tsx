@@ -27,14 +27,14 @@ export function ChromiumDownloadFooter({
       {isError ? (
         <button
           type="button"
-          className="h-5 shrink-0 rounded-sm px-1 font-medium text-foreground transition-colors hover:bg-accent"
+          className="text-foreground hover:bg-accent h-5 shrink-0 rounded-sm px-1 font-medium transition-colors"
           onClick={onRetry}
         >
           重试
         </button>
       ) : (
         <span
-          className="w-9 shrink-0 text-right font-medium tabular-nums text-foreground"
+          className="text-foreground w-9 shrink-0 text-right font-medium tabular-nums"
           title={title}
         >
           {formatPercent(value)}
@@ -68,7 +68,7 @@ function CircularDownloadProgress({
         }deg, var(--border) 0deg)`,
       }}
     >
-      <span className="absolute inset-[3px] rounded-full bg-muted" />
+      <span className="bg-muted absolute inset-[3px] rounded-full" />
     </span>
   );
 }

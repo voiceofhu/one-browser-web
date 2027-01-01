@@ -127,9 +127,10 @@ export function RemoteEnvironmentsPage() {
     canListEnvironments && Boolean(selectedTeamId),
   );
   const total = environmentsQuery.data?.total;
-  const lastPage = total === undefined
-    ? page
-    : Math.max(1, Math.ceil(total / listParams.page_size));
+  const lastPage =
+    total === undefined
+      ? page
+      : Math.max(1, Math.ceil(total / listParams.page_size));
   if (pagination.scope !== scope || page > lastPage) {
     setPagination({ scope, page: Math.min(page, lastPage) });
   }
@@ -331,7 +332,7 @@ export function RemoteEnvironmentsPage() {
             label="环境分组"
             value={activeGroupFilter}
             onValueChange={(value) => setGroupFilter(value || groupFilterAll)}
-            className="min-w-0 max-w-full"
+            className="max-w-full min-w-0"
             listClassName="h-auto max-w-full flex-wrap justify-start gap-1"
             triggerClassName="h-6 min-w-0 max-w-full flex-none gap-1 px-2 text-xs"
             options={groupFilters.map((group) => ({

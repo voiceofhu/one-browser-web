@@ -46,8 +46,7 @@ function createQueryClient() {
         // 重试次数
         retry: 3,
         // 重试延迟
-        retryDelay: (attemptIndex) =>
-          Math.min(1000 * 2 ** attemptIndex, 30000),
+        retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
         // 窗口重新获得焦点时是否重新获取数据
         refetchOnWindowFocus: false,
         // 网络重新连接时是否重新获取数据

@@ -58,7 +58,10 @@ export function CompactTabs<T extends string>({
         'no-scrollbar max-w-full justify-start overflow-x-auto overscroll-x-contain scroll-px-1 border p-0.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         listClassName,
       )}
-      triggerClassName={cn('h-full min-w-16 flex-none snap-start px-4 text-xs', itemClassName)}
+      triggerClassName={cn(
+        'h-full min-w-16 flex-none snap-start px-4 text-xs',
+        itemClassName,
+      )}
     />
   );
 }

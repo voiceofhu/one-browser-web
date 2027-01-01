@@ -9,7 +9,12 @@ import {
 } from '@/components/responsive-dialog';
 import { Collapsible } from '@/components/ui/collapsible';
 import { DialogActionButton } from '@/components/ui/dialog-action-button';
-import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -352,7 +357,9 @@ export function RemoteEnvironmentEditorDialog({
               />
 
               <Field data-invalid={Boolean(formState.errors.tabs)}>
-                <FieldLabel htmlFor="remote-env-tabs">首次打开的网址</FieldLabel>
+                <FieldLabel htmlFor="remote-env-tabs">
+                  首次打开的网址
+                </FieldLabel>
                 <Textarea
                   id="remote-env-tabs"
                   className="min-h-16 resize-y"

@@ -19,11 +19,7 @@ export const maxBatchProxyCount = 500;
 export const batchInlineCheckConcurrency = 6;
 
 export type BatchProxyStatus =
-  | 'unchecked'
-  | 'checking'
-  | 'valid'
-  | 'duplicate'
-  | 'invalid';
+  'unchecked' | 'checking' | 'valid' | 'duplicate' | 'invalid';
 
 export type BatchProxyCheckState = {
   status: Extract<BatchProxyStatus, 'checking' | 'valid' | 'invalid'>;

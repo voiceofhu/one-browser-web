@@ -2,7 +2,5 @@ import { ThemeProvider as RuntimeThemeProvider } from '@/components/theme/runtim
 import * as React from 'react';
 
 export function ThemeProvider({ children }: React.PropsWithChildren) {
-  return (
-    <RuntimeThemeProvider>{children}</RuntimeThemeProvider>
-  );
+  return <RuntimeThemeProvider>{children}</RuntimeThemeProvider>;
 }

@@ -36,15 +36,15 @@ export function LocalNetworkStatus({
   result?: ProxyCheckResult;
 }) {
   return (
-    <div className="flex min-h-11 items-center gap-2 rounded-md border border-dashed border-border/80 bg-muted/10 px-3 py-2 text-xs sm:text-sm">
-      <span className="font-medium text-foreground">本机网络:</span>
+    <div className="border-border/80 bg-muted/10 flex min-h-11 items-center gap-2 rounded-md border border-dashed px-3 py-2 text-xs sm:text-sm">
+      <span className="text-foreground font-medium">本机网络:</span>
       {isChecking ? (
-        <span className="flex items-center gap-1.5 text-muted-foreground">
+        <span className="text-muted-foreground flex items-center gap-1.5">
           <Spinner className="size-3.5" />
           检测中
         </span>
       ) : result?.status === 'ok' ? (
-        <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+        <span className="text-muted-foreground flex min-w-0 items-center gap-1.5">
           {resolveCountryCode(result.countryCode, result.country) ? (
             <CountryFlag code={result.countryCode} country={result.country} />
           ) : null}
@@ -53,7 +53,7 @@ export function LocalNetworkStatus({
           </span>
         </span>
       ) : (
-        <span className="truncate text-muted-foreground">
+        <span className="text-muted-foreground truncate">
           {result?.message || (isError ? '检测失败' : '检测中')}
         </span>
       )}
@@ -87,8 +87,8 @@ export function SavedProxyPanel({
       : '选择已保存代理';
 
   return (
-    <div className="flex flex-col gap-2 rounded-md border border-dashed border-border/80 bg-muted/10 p-1.5">
-      <div className="px-1 text-sm font-medium text-foreground">
+    <div className="border-border/80 bg-muted/10 flex flex-col gap-2 rounded-md border border-dashed p-1.5">
+      <div className="text-foreground px-1 text-sm font-medium">
         选择已保存代理
       </div>
       <Field>
@@ -112,14 +112,14 @@ export function SavedProxyPanel({
           <SelectContent
             align="start"
             position="popper"
-            className="max-h-80 w-[var(--radix-select-trigger-width)] rounded-md border-border/70 bg-popover/95 p-0 shadow-xl backdrop-blur"
+            className="border-border/70 bg-popover/95 max-h-80 w-[var(--radix-select-trigger-width)] rounded-md p-0 shadow-xl backdrop-blur"
           >
             <SelectGroup className="p-1">
               {proxies.map((proxy) => (
                 <SelectItem
                   key={proxy.proxyId}
                   value={proxy.proxyId}
-                  className="min-h-12 px-2.5 py-1.5 text-xs focus:bg-accent/70 data-[state=checked]:bg-accent/50"
+                  className="focus:bg-accent/70 data-[state=checked]:bg-accent/50 min-h-12 px-2.5 py-1.5 text-xs"
                   textValue={formatSavedProxyUrl(proxy)}
                 >
                   <ProxyOption
@@ -147,14 +147,14 @@ export function SavedProxyPanel({
       </Field>
       <ProxyLocationLine proxy={selectedProxy} />
       {isLoading ? (
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
           <Spinner className="size-3.5" />
           加载代理中
         </div>
       ) : null}
       <div className="flex items-center gap-3 px-1">
         <Separator className="flex-1 border-dashed" />
-        <span className="text-xs font-medium text-muted-foreground">或</span>
+        <span className="text-muted-foreground text-xs font-medium">或</span>
         <Separator className="flex-1 border-dashed" />
       </div>
       <Button
@@ -184,7 +184,7 @@ function ProxyLocationLine({ proxy }: { proxy: ProxyListItem | null }) {
     proxy.lastCheck.country,
   );
   return (
-    <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+    <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
       <CountryFlag code={code} country={proxy.lastCheck.country} />
       <span className="truncate">{proxyLocation(proxy)}</span>
     </div>
@@ -202,8 +202,8 @@ function ProxyOption({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1 py-0.5 pr-5">
-      <div className="truncate font-medium text-foreground">{title}</div>
-      <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+      <div className="text-foreground truncate font-medium">{title}</div>
+      <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px]">
         {proxy ? <ProxyMarker proxy={proxy} /> : null}
         <span className="truncate">{description}</span>
       </div>
@@ -222,7 +222,7 @@ function ProxyMarker({ proxy }: { proxy: ProxyListItem }) {
     <HugeiconsIcon
       icon={Route02Icon}
       strokeWidth={2}
-      className="size-3.5 shrink-0 text-muted-foreground"
+      className="text-muted-foreground size-3.5 shrink-0"
     />
   );
 }

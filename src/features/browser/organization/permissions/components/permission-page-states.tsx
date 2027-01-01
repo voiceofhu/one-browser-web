@@ -103,7 +103,7 @@ export function PermissionBulkActions({
 }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-4">
-      <div className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-xl bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/10">
+      <div className="bg-popover text-popover-foreground ring-foreground/10 pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-xl px-3 py-2 text-sm shadow-lg ring-1">
         <span className="text-muted-foreground">
           已选择{' '}
           <span className="font-medium tabular-nums">{selectedCount}</span> 项

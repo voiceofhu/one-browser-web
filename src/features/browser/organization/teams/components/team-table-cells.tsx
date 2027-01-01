@@ -131,7 +131,7 @@ export function TeamNameCell({ record }: { record: RemoteTeamResource }) {
   return (
     <div className="min-w-0">
       <div className="truncate font-medium">{record.team_name}</div>
-      <div className="truncate text-xs text-muted-foreground">
+      <div className="text-muted-foreground truncate text-xs">
         {record.team_key}
       </div>
     </div>
@@ -144,7 +144,7 @@ export function TeamOwnerCell({ record }: { record: RemoteTeamResource }) {
       <div className="max-w-40 truncate font-medium">
         {record.owner_name || '-'}
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <ResourceStat
           icon={UserMultipleIcon}
           value={record.member_count}
@@ -183,7 +183,7 @@ function ResourceStat({
       <HugeiconsIcon
         icon={icon}
         strokeWidth={2}
-        className="size-3.5 shrink-0 text-muted-foreground/80"
+        className="text-muted-foreground/80 size-3.5 shrink-0"
       />
       <span className="tabular-nums">{value}</span>
     </div>

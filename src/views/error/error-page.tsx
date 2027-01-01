@@ -28,7 +28,11 @@ export default function ErrorPage({
   const navigate = useNavigate();
   const state = resolveErrorState(error, 'page');
   const message =
-    error instanceof Error ? error.message : typeof error === 'string' ? error : '';
+    error instanceof Error
+      ? error.message
+      : typeof error === 'string'
+        ? error
+        : '';
   const errorCode =
     typeof error === 'object' && error !== null && 'code' in error
       ? error.code
@@ -86,7 +90,7 @@ export default function ErrorPage({
             <AccordionItem value="details">
               <AccordionTrigger className="py-1.5">错误详情</AccordionTrigger>
               <AccordionContent className="space-y-2 pb-2">
-                <pre className="bg-muted/40 text-muted-foreground max-h-40 overflow-auto rounded-sm border p-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+                <pre className="bg-muted/40 text-muted-foreground max-h-40 overflow-auto rounded-sm border p-2 font-mono text-[11px] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
                   {details}
                 </pre>
                 <CopyButton

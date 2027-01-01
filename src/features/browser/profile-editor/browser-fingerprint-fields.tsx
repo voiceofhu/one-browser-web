@@ -114,7 +114,7 @@ export function BrowserSystemPicker({
             <SelectTrigger
               aria-invalid={Boolean(osConflict)}
               aria-label="选择系统"
-              className="h-full shrink-0 bg-background px-2 leading-none"
+              className="bg-background h-full shrink-0 px-2 leading-none"
             >
               <span className="flex items-center gap-1.5 leading-none">
                 <SystemLogo system={systemOption} />
@@ -158,7 +158,7 @@ export function BrowserSystemPicker({
               applyBrowserVersion(systemOption, nextVersion);
             }}
           >
-            <SelectTrigger className="h-full shrink-0 bg-background px-2 leading-none *:data-[slot=select-value]:leading-none">
+            <SelectTrigger className="bg-background h-full shrink-0 px-2 leading-none *:data-[slot=select-value]:leading-none">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="start" position="popper">
@@ -340,8 +340,8 @@ function ClientHintsPanel({
 }) {
   if (mode === 'random') {
     return (
-      <div className="rounded-lg border border-dashed border-border/80 p-3">
-        <div className="mb-2 text-xs font-medium text-muted-foreground">
+      <div className="border-border/80 rounded-lg border border-dashed p-3">
+        <div className="text-muted-foreground mb-2 text-xs font-medium">
           客户端提示
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -355,8 +355,8 @@ function ClientHintsPanel({
   }
 
   return (
-    <div className="rounded-lg border border-dashed border-border/80 p-3">
-      <div className="mb-2 text-xs font-medium text-muted-foreground">
+    <div className="border-border/80 rounded-lg border border-dashed p-3">
+      <div className="text-muted-foreground mb-2 text-xs font-medium">
         客户端提示
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -416,7 +416,7 @@ function HintInput({
 
 function HintValue({ label, value }: { label: string; value: string }) {
   return (
-    <div className="truncate rounded-md bg-muted/60 px-2 py-2 text-xs text-muted-foreground">
+    <div className="bg-muted/60 text-muted-foreground truncate rounded-md px-2 py-2 text-xs">
       <span className="font-medium">{label}:</span> {value || '-'}
     </div>
   );
@@ -459,7 +459,7 @@ function SystemLogo({ system }: { system: BrowserSystemOption }) {
   return (
     <span
       aria-hidden
-      className="flex size-4 shrink-0 items-center justify-center text-foreground"
+      className="text-foreground flex size-4 shrink-0 items-center justify-center"
     >
       {system.value === 'windows' ? <WindowsLogoMark /> : <AppleLogoMark />}
     </span>

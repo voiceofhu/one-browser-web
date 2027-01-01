@@ -119,7 +119,7 @@ export function TransferTeamOwnershipDialog({
               </Select>
             </label>
           ) : (
-            <Empty className="min-h-28 border border-border/70">
+            <Empty className="border-border/70 min-h-28 border">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <HugeiconsIcon icon={UserMultipleIcon} strokeWidth={2} />
@@ -132,7 +132,7 @@ export function TransferTeamOwnershipDialog({
             </Empty>
           )}
           {selectedMember ? (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               保存后，{selectedMember.display_name || selectedMember.user_name}
               将立即获得团队所有者权限。
             </p>

@@ -3,9 +3,7 @@ export interface AuthSessionStatus {
 }
 
 export type AuthTokenSource =
-  | 'desktop-keychain'
-  | 'payload'
-  | 'legacy-callback';
+  'desktop-keychain' | 'payload' | 'legacy-callback';
 
 export interface AuthTokens {
   accessToken: string;

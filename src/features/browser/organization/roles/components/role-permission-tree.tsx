@@ -32,7 +32,7 @@ export function TreeControl({
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-center gap-1.5 has-disabled:cursor-not-allowed has-disabled:text-muted-foreground"
+      className="has-disabled:text-muted-foreground flex cursor-pointer items-center gap-1.5 has-disabled:cursor-not-allowed"
     >
       <Checkbox
         id={id}
@@ -88,7 +88,7 @@ export function PermissionTreeItem({
   return (
     <div>
       <div
-        className="flex min-h-7 items-center gap-1.5 rounded-md pr-2 text-xs hover:bg-muted/70"
+        className="hover:bg-muted/70 flex min-h-7 items-center gap-1.5 rounded-md pr-2 text-xs"
         style={{ paddingLeft: 4 + depth * 16 }}
       >
         <Button
@@ -116,7 +116,7 @@ export function PermissionTreeItem({
           htmlFor={inputId}
           className={cn(
             'flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 py-1',
-            disabled && 'cursor-not-allowed text-muted-foreground',
+            disabled && 'text-muted-foreground cursor-not-allowed',
             isInactive && 'text-muted-foreground',
           )}
         >

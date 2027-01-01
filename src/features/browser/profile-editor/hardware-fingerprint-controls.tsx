@@ -115,7 +115,7 @@ function CompactCountInput({
 }) {
   return (
     <Field className="gap-1">
-      <FieldLabel htmlFor={id} className="text-xs text-muted-foreground">
+      <FieldLabel htmlFor={id} className="text-muted-foreground text-xs">
         {label}
       </FieldLabel>
       <InputGroup className="h-8">

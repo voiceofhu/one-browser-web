@@ -116,7 +116,7 @@ export function AnimatedThemeColorPicker({
         <span
           ref={indicatorRef}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 size-[28px] rounded-full border-2 border-foreground/70 opacity-0 will-change-transform"
+          className="border-foreground/70 pointer-events-none absolute top-0 left-0 size-[28px] rounded-full border-2 opacity-0 will-change-transform"
         />
         <ToggleGroup
           type="single"
@@ -134,7 +134,7 @@ export function AnimatedThemeColorPicker({
               value={option.value}
               aria-label={option.label}
               title={option.label}
-              className="size-[20px] min-h-[20px] min-w-[20px] rounded-full border-0 p-0 text-white shadow-none transition-[box-shadow,filter] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-foreground/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=on]:bg-transparent"
+              className="focus-visible:ring-foreground/50 focus-visible:ring-offset-background size-[20px] min-h-[20px] min-w-[20px] rounded-full border-0 p-0 text-white shadow-none transition-[box-shadow,filter] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 data-[state=on]:bg-transparent"
               style={{ backgroundColor: option.swatch }}
             >
               <Check

@@ -270,12 +270,12 @@ export function WebrtcField({
           </FieldDescription>
         </div>
       ) : (
-        <div className="flex min-h-10 items-center justify-between gap-2.5 rounded-md border border-border/70 px-2.5 py-1.5">
+        <div className="border-border/70 flex min-h-10 items-center justify-between gap-2.5 rounded-md border px-2.5 py-1.5">
           <div className="min-w-0">
             <div className="truncate text-xs font-medium">
               通过代理路由 UDP 流量
             </div>
-            <div className="truncate text-xs text-muted-foreground">
+            <div className="text-muted-foreground truncate text-xs">
               需要代理支持 UDP，否则将被阻止。
             </div>
           </div>

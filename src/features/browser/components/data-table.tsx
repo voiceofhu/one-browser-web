@@ -326,7 +326,7 @@ export function BrowserDataTable<TData, TValue>({
         aria-busy={Boolean(isLoading)}
         aria-label={isLoading ? '数据加载中' : undefined}
       >
-        <TableHeader className="sticky top-0 z-20 bg-muted">
+        <TableHeader className="bg-muted sticky top-0 z-20">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id} className="hover:bg-transparent">
               {headerGroup.headers.map((header) => (
@@ -342,7 +342,7 @@ export function BrowserDataTable<TData, TValue>({
                     header.id === 'pid' && 'w-24',
                     header.id === 'createdAt' && 'min-w-40 text-left',
                     header.id === 'actions' &&
-                      'sticky right-0 z-30 bg-muted/95 px-3 text-right whitespace-nowrap',
+                      'bg-muted/95 sticky right-0 z-30 px-3 text-right whitespace-nowrap',
                     header.column.columnDef.meta?.headerClassName,
                   )}
                 >
@@ -360,20 +360,25 @@ export function BrowserDataTable<TData, TValue>({
         <TableBody>
           {isLoading ? (
             Array.from({ length: 6 }, (_, index) => (
-              <TableRow key={index} className="hover:bg-transparent" aria-hidden="true">
+              <TableRow
+                key={index}
+                className="hover:bg-transparent"
+                aria-hidden="true"
+              >
                 {table.getVisibleLeafColumns().map((column) => (
                   <TableCell
                     key={column.id}
                     className={cn(
                       density === 'compact' ? 'h-9 py-1' : 'h-11 py-1.5',
-                      column.id === 'actions' && 'sticky right-0 bg-card px-3',
+                      column.id === 'actions' && 'bg-card sticky right-0 px-3',
                       column.columnDef.meta?.cellClassName,
                     )}
                   >
                     <Skeleton
                       className={cn(
                         'h-3 w-3/4 max-w-36 rounded-sm',
-                        (column.id === 'select' || column.id === 'reorder') && 'size-3.5',
+                        (column.id === 'select' || column.id === 'reorder') &&
+                          'size-3.5',
                         column.id === 'actions' && 'ml-auto w-16',
                       )}
                     />
@@ -382,35 +387,38 @@ export function BrowserDataTable<TData, TValue>({
               </TableRow>
             ))
           ) : (
-          <SortableContext
-            items={rowIds}
-            strategy={verticalListSortingStrategy}
-          >
-            {rows.map((row) => (
-              <SortableBrowserTableRow
-                key={row.id}
-                row={row}
-                disabled={!enableRowReorder || isRowReordering}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      density === 'compact' ? 'h-9 py-1' : 'h-11 py-1.5',
-                      cell.column.id === 'reorder' && 'px-1',
-                      cell.column.id === 'select' && 'pl-3',
-                      cell.column.id === 'createdAt' && 'text-left',
-                      cell.column.id === 'actions' &&
-                        'sticky right-0 z-10 bg-card px-3 text-right whitespace-nowrap group-data-[state=selected]/row:bg-muted group-hover/row:bg-muted/50',
-                      cell.column.columnDef.meta?.cellClassName,
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </SortableBrowserTableRow>
-            ))}
-          </SortableContext>
+            <SortableContext
+              items={rowIds}
+              strategy={verticalListSortingStrategy}
+            >
+              {rows.map((row) => (
+                <SortableBrowserTableRow
+                  key={row.id}
+                  row={row}
+                  disabled={!enableRowReorder || isRowReordering}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      className={cn(
+                        density === 'compact' ? 'h-9 py-1' : 'h-11 py-1.5',
+                        cell.column.id === 'reorder' && 'px-1',
+                        cell.column.id === 'select' && 'pl-3',
+                        cell.column.id === 'createdAt' && 'text-left',
+                        cell.column.id === 'actions' &&
+                          'bg-card group-data-[state=selected]/row:bg-muted group-hover/row:bg-muted/50 sticky right-0 z-10 px-3 text-right whitespace-nowrap',
+                        cell.column.columnDef.meta?.cellClassName,
+                      )}
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
+                  ))}
+                </SortableBrowserTableRow>
+              ))}
+            </SortableContext>
           )}
         </TableBody>
       </Table>

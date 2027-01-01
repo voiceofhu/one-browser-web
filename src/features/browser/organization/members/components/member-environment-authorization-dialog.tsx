@@ -185,7 +185,7 @@ function MemberEnvironmentAuthorizationForm({
               已授权 {selectedCount}/{settings.environments.length}
             </FieldDescription>
           </div>
-          <InputGroup className="h-8 bg-background sm:max-w-xs">
+          <InputGroup className="bg-background h-8 sm:max-w-xs">
             <InputGroupAddon align="inline-start">
               <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
             </InputGroupAddon>
@@ -199,9 +199,9 @@ function MemberEnvironmentAuthorizationForm({
           </InputGroup>
         </div>
 
-        <ScrollArea className="h-80 rounded-lg border bg-background">
+        <ScrollArea className="bg-background h-80 rounded-lg border">
           <table className="w-full table-fixed text-xs">
-            <thead className="sticky top-0 bg-muted/60 text-muted-foreground">
+            <thead className="bg-muted/60 text-muted-foreground sticky top-0">
               <tr className="border-b">
                 <th className="w-12 px-3 py-2 text-left font-medium">
                   <Checkbox
@@ -245,7 +245,7 @@ function MemberEnvironmentAuthorizationForm({
                           {environment.name}
                         </FieldLabel>
                       </td>
-                      <td className="px-2 py-2.5 text-muted-foreground">
+                      <td className="text-muted-foreground px-2 py-2.5">
                         <span className="block truncate">
                           {environment.environment_no ??
                             `ID ${environment.environment_id}`}
@@ -267,7 +267,7 @@ function MemberEnvironmentAuthorizationForm({
                 <tr>
                   <td
                     colSpan={4}
-                    className="px-3 py-12 text-center text-muted-foreground"
+                    className="text-muted-foreground px-3 py-12 text-center"
                   >
                     {settings.environments.length
                       ? '没有匹配的环境'
@@ -319,7 +319,7 @@ function MemberEnvironmentDialogState({
   return (
     <>
       <ResponsiveDialogBody>
-        <div className="flex min-h-64 flex-col items-center justify-center gap-3 text-center text-xs text-muted-foreground">
+        <div className="text-muted-foreground flex min-h-64 flex-col items-center justify-center gap-3 text-center text-xs">
           {isLoading ? (
             <>
               <Spinner />

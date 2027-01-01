@@ -57,7 +57,7 @@ export function SortableBrowserTableRow<TData>({
         style={style}
         className={cn(
           'group/row',
-          isDragging && 'relative bg-muted/80 shadow-sm',
+          isDragging && 'bg-muted/80 relative shadow-sm',
         )}
         data-state={row.getIsSelected() ? 'selected' : undefined}
       >
@@ -91,7 +91,7 @@ export function BrowserTableDragHandle({
       variant="ghost"
       size="icon-sm"
       disabled={disabled || rowDisabled}
-      className="cursor-grab text-muted-foreground active:cursor-grabbing"
+      className="text-muted-foreground cursor-grab active:cursor-grabbing"
       aria-label="拖拽调整排序"
       {...attributes}
       {...listeners}

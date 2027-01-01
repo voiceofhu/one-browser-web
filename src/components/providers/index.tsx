@@ -21,7 +21,9 @@ export function Providers({ children }: React.PropsWithChildren) {
               <TooltipProvider>{children}</TooltipProvider>
               <BuildInfo />
               <AppUpdateChecker />
-              <Toaster labels={{ dismiss: '关闭' }} />
+              <Toaster
+                labels={{ dismiss: '关闭', copy: '复制', copied: '已复制' }}
+              />
             </AppearancePreferencesProvider>
           </ThemeColorProvider>
         </ThemeProvider>

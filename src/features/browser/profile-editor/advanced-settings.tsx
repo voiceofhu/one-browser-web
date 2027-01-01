@@ -45,7 +45,7 @@ export function AdvancedSettings({
   return (
     <>
       {!open ? (
-        <CollapsibleTrigger className="mx-auto flex items-center gap-2 rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+        <CollapsibleTrigger className="text-muted-foreground hover:bg-muted hover:text-foreground mx-auto flex items-center gap-2 rounded-md px-3 py-1.5 text-xs">
           显示高级设置
           <HugeiconsIcon
             icon={ArrowDown01Icon}
@@ -55,7 +55,7 @@ export function AdvancedSettings({
         </CollapsibleTrigger>
       ) : null}
       <CollapsibleContent>
-        <div className="flex flex-col gap-4 rounded-md border border-border/70 p-3">
+        <div className="border-border/70 flex flex-col gap-4 rounded-md border p-3">
           <FieldSet>
             <FieldLegend>系统指纹</FieldLegend>
             <FieldGroup>
@@ -119,7 +119,7 @@ export function AdvancedSettings({
             </FieldGroup>
           </FieldSet>
         </div>
-        <CollapsibleTrigger className="mx-auto mt-3 flex items-center gap-2 rounded-md px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
+        <CollapsibleTrigger className="text-muted-foreground hover:bg-muted hover:text-foreground mx-auto mt-3 flex items-center gap-2 rounded-md px-3 py-1.5 text-xs">
           收起高级设置
           <HugeiconsIcon
             icon={ArrowDown01Icon}

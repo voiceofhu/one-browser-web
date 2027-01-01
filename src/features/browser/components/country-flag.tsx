@@ -51,7 +51,7 @@ export function CountryFlag({
     return (
       <span
         className={cn(
-          'flex h-3.5 w-5 shrink-0 items-center justify-center rounded-[3px] border bg-muted text-[0.5rem] font-medium text-muted-foreground',
+          'bg-muted text-muted-foreground flex h-3.5 w-5 shrink-0 items-center justify-center rounded-[3px] border text-[0.5rem] font-medium',
           className,
         )}
       >
@@ -71,7 +71,7 @@ export function CountryFlag({
       unoptimized
       onError={() => setFailedCode(resolvedCode)}
       className={cn(
-        'h-3.5 w-5 shrink-0 rounded-[3px] border bg-muted object-cover',
+        'bg-muted h-3.5 w-5 shrink-0 rounded-[3px] border object-cover',
         className,
       )}
     />

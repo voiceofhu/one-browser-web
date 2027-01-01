@@ -148,7 +148,7 @@ export function AnimatedSegmentedTabs<TValue extends string = string>({
         aria-label={label}
         data-slot="animated-segmented-tabs-list"
         className={cn(
-          'relative inline-flex h-8 w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground',
+          'bg-muted text-muted-foreground relative inline-flex h-8 w-fit items-center justify-center rounded-lg p-[3px]',
           listClassName,
         )}
       >
@@ -157,7 +157,7 @@ export function AnimatedSegmentedTabs<TValue extends string = string>({
           aria-hidden="true"
           data-slot="animated-segmented-tabs-highlight"
           className={cn(
-            'pointer-events-none absolute left-0 top-0 z-0 rounded-md bg-background opacity-0 shadow-sm ring-1 ring-foreground/5 will-change-transform',
+            'bg-background ring-foreground/5 pointer-events-none absolute top-0 left-0 z-0 rounded-md opacity-0 shadow-sm ring-1 will-change-transform',
             highlightClassName,
           )}
         />
@@ -171,7 +171,7 @@ export function AnimatedSegmentedTabs<TValue extends string = string>({
                 disabled={option.disabled}
                 data-slot="animated-segmented-tabs-trigger"
                 className={cn(
-                  "relative z-10 inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-colors outline-none hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 data-[state=active]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+                  "text-foreground/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring data-[state=active]:text-foreground relative z-10 inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
                   triggerClassName,
                 )}
               >

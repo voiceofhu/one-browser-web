@@ -74,13 +74,13 @@ export function InviteTeamSelect({
       >
         <SelectTrigger
           id={id}
-          className="h-9 w-full rounded-lg bg-background px-2.5 text-sm"
+          className="bg-background h-9 w-full rounded-lg px-2.5 text-sm"
         >
           <span className="flex min-w-0 items-center gap-2 truncate">
             <HugeiconsIcon
               icon={UserGroupIcon}
               strokeWidth={2}
-              className="shrink-0 text-muted-foreground"
+              className="text-muted-foreground shrink-0"
             />
             <span className="truncate">
               {selectedTeam?.team_name ??
@@ -103,7 +103,7 @@ export function InviteTeamSelect({
               >
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="text-sm font-medium">{team.team_name}</span>
-                  <span className="whitespace-normal text-xs leading-5 text-muted-foreground">
+                  <span className="text-muted-foreground text-xs leading-5 whitespace-normal">
                     {team.member_count} 成员 · {team.environment_count} 环境 ·{' '}
                     {team.proxy_count} 代理
                   </span>
@@ -150,7 +150,7 @@ export function InviteRoleSelect({
       >
         <SelectTrigger
           id={id}
-          className="h-8 w-full rounded-md bg-background px-2 text-xs"
+          className="bg-background h-8 w-full rounded-md px-2 text-xs"
           aria-invalid={hasError}
           aria-required="true"
         >
@@ -158,14 +158,14 @@ export function InviteRoleSelect({
             <HugeiconsIcon
               icon={ShieldUserIcon}
               strokeWidth={2}
-              className="shrink-0 text-muted-foreground"
+              className="text-muted-foreground shrink-0"
             />
             <span className="min-w-0 flex-1 truncate text-left">
               {selectedRole?.role_name ??
                 (isLoading ? '读取角色...' : '请选择角色')}
             </span>
             {selectedRole ? (
-              <span className="shrink-0 text-xs text-muted-foreground">
+              <span className="text-muted-foreground shrink-0 text-xs">
                 {selectedRole.permission_count} 项权限
               </span>
             ) : null}
@@ -188,7 +188,7 @@ export function InviteRoleSelect({
                   <span className="truncate text-xs font-medium">
                     {role.role_name}
                   </span>
-                  <span className="ml-auto shrink-0 text-[0.6875rem] text-muted-foreground">
+                  <span className="text-muted-foreground ml-auto shrink-0 text-[0.6875rem]">
                     {role.permission_count} 项权限
                   </span>
                 </div>

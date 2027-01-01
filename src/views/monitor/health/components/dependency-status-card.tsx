@@ -34,10 +34,7 @@ export function DependencyStatusCard({ status }: { status: HealthSnapshot }) {
         {dependencies.map(([label, value]) => {
           const healthy = value.toLowerCase() === 'ok';
           return (
-            <div
-              key={label}
-              className="bg-muted/10 rounded-2xl p-4"
-            >
+            <div key={label} className="bg-muted/10 rounded-2xl p-4">
               <InfoRow
                 label={label}
                 value={

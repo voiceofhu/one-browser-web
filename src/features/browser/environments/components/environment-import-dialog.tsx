@@ -12,7 +12,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DialogActionButton } from '@/components/ui/dialog-action-button';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
@@ -50,7 +53,11 @@ export function EnvironmentImportButton(props: ImportTeam) {
   return (
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        <HugeiconsIcon icon={FileImportIcon} strokeWidth={2} data-icon="inline-start" />
+        <HugeiconsIcon
+          icon={FileImportIcon}
+          strokeWidth={2}
+          data-icon="inline-start"
+        />
         导入
       </Button>
       {open && (
@@ -93,37 +100,55 @@ function EnvironmentImportDialog({
     setState({ phase: 'reading' });
     try {
       const { prepareImport } = await import('../environment-import');
-      const result = await prepareImport(file, teamId, canListProxies, controller.signal);
+      const result = await prepareImport(
+        file,
+        teamId,
+        canListProxies,
+        controller.signal,
+      );
       if (!controller.signal.aborted) {
         setState({ phase: 'preview', preview: result, filename: file.name });
       }
     } catch (error) {
       setState({
         phase: 'idle',
-        error: error instanceof Error ? error.message : '文件无法解析，请检查格式或重新导出',
+        error:
+          error instanceof Error
+            ? error.message
+            : '文件无法解析，请检查格式或重新导出',
       });
     } finally {
       operation.current = null;
     }
   }
 
-  const changeRows = React.useCallback((update: (row: ImportRow) => ImportRow) => {
-    setState((current) =>
-      'preview' in current
-        ? {
-            ...current,
-            preview: { ...current.preview, rows: current.preview.rows.map(update) },
-          }
-        : current,
-    );
-  }, []);
+  const changeRows = React.useCallback(
+    (update: (row: ImportRow) => ImportRow) => {
+      setState((current) =>
+        'preview' in current
+          ? {
+              ...current,
+              preview: {
+                ...current.preview,
+                rows: current.preview.rows.map(update),
+              },
+            }
+          : current,
+      );
+    },
+    [],
+  );
 
-  const replaceRow = React.useCallback((next: ImportRow) => {
-    changeRows((row) => row.line === next.line ? next : row);
-  }, [changeRows]);
+  const replaceRow = React.useCallback(
+    (next: ImportRow) => {
+      changeRows((row) => (row.line === next.line ? next : row));
+    },
+    [changeRows],
+  );
 
   async function save() {
-    if (state.phase !== 'preview' || !selected.length || operation.current) return;
+    if (state.phase !== 'preview' || !selected.length || operation.current)
+      return;
     const controller = new AbortController();
     operation.current = controller;
     setState({ ...state, phase: 'saving' });
@@ -132,14 +157,23 @@ function EnvironmentImportDialog({
         if (controller.signal.aborted) break;
         try {
           await createRemoteEnvironment(row.payload);
-          replaceRow({ ...row, state: 'created', selected: false, failure: undefined });
+          replaceRow({
+            ...row,
+            state: 'created',
+            selected: false,
+            failure: undefined,
+          });
         } catch (error) {
           const status = error instanceof HttpError ? error.status : 0;
-          const failure = status === 401 || status === 403
-            ? '请检查登录状态和创建权限'
-            : status === 409 ? '环境重复' : '创建失败，请检查配置后重试';
+          const failure =
+            status === 401 || status === 403
+              ? '请检查登录状态和创建权限'
+              : status === 409
+                ? '环境重复'
+                : '创建失败，请检查配置后重试';
           replaceRow({ ...row, state: 'failed', failure });
-          if (!status || [401, 403, 429].includes(status) || status >= 500) break;
+          if (!status || [401, 403, 429].includes(status) || status >= 500)
+            break;
         }
       }
     } finally {
@@ -152,14 +186,24 @@ function EnvironmentImportDialog({
   }
 
   return (
-    <ResponsiveDialog open onOpenChange={(open) => { if (!open && !saving) onClose(); }}>
+    <ResponsiveDialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !saving) onClose();
+      }}
+    >
       <ResponsiveDialogContent
-        className={saving ? 'sm:max-w-4xl [&_[data-slot=dialog-close]]:hidden' : 'sm:max-w-4xl'}
+        className={
+          saving
+            ? 'sm:max-w-4xl [&_[data-slot=dialog-close]]:hidden'
+            : 'sm:max-w-4xl'
+        }
       >
         <ResponsiveDialogHeader className="px-5 py-4">
           <ResponsiveDialogTitle>导入环境</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            <span>导入到团队</span> <strong>{teamName}</strong> · <span>只新建环境，不覆盖已有数据</span>
+            <span>导入到团队</span> <strong>{teamName}</strong> ·{' '}
+            <span>只新建环境，不覆盖已有数据</span>
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="space-y-3 px-5 py-4 text-xs">
@@ -175,7 +219,10 @@ function EnvironmentImportDialog({
             }}
           />
           {state.phase === 'reading' ? (
-            <div className="flex items-center justify-center gap-2 py-12" role="status">
+            <div
+              className="flex items-center justify-center gap-2 py-12"
+              role="status"
+            >
               <Spinner /> 正在读取文件并检查重复环境
             </div>
           ) : state.phase === 'idle' ? (
@@ -191,17 +238,32 @@ function EnvironmentImportDialog({
                   if (file) void readFile(file);
                 }}
               >
-                <HugeiconsIcon icon={CloudUploadIcon} className="text-muted-foreground size-6" />
-                <span className="text-sm font-medium">选择紫鸟、AdsPower 导出文件</span>
-                <span className="text-muted-foreground">XLSX、CSV、TSV 或 TXT，最多 10 MB、2000 条</span>
+                <HugeiconsIcon
+                  icon={CloudUploadIcon}
+                  className="text-muted-foreground size-6"
+                />
+                <span className="text-sm font-medium">
+                  选择紫鸟、AdsPower 导出文件
+                </span>
+                <span className="text-muted-foreground">
+                  XLSX、CSV、TSV 或 TXT，最多 10 MB、2000 条
+                </span>
               </button>
-              {state.error && <p role="alert" className="text-destructive">{state.error}</p>}
-              <p>紫鸟请保留账号名称或店铺名称，AdsPower 请保留 name 或 acc_id。</p>
-              <p className="text-muted-foreground">
-                Excel 读取首个非空可见工作表。文本支持带表头的列表和 AdsPower 的 key=value 格式。
+              {state.error && (
+                <p role="alert" className="text-destructive">
+                  {state.error}
+                </p>
+              )}
+              <p>
+                紫鸟请保留账号名称或店铺名称，AdsPower 请保留 name 或 acc_id。
               </p>
               <p className="text-muted-foreground">
-                可导入编号、名称、分组、备注、首次打开的网址、UA 和分辨率。代理只匹配团队已保存的配置。
+                Excel 读取首个非空可见工作表。文本支持带表头的列表和 AdsPower 的
+                key=value 格式。
+              </p>
+              <p className="text-muted-foreground">
+                可导入编号、名称、分组、备注、首次打开的网址、UA
+                和分辨率。代理只匹配团队已保存的配置。
               </p>
             </>
           ) : (
@@ -219,15 +281,25 @@ function EnvironmentImportDialog({
                   更换文件
                 </Button>
               </div>
-              <div className="flex flex-wrap gap-3 tabular-nums" aria-live="polite">
+              <div
+                className="flex flex-wrap gap-3 tabular-nums"
+                aria-live="polite"
+              >
                 <span>已选 {selected.length}</span>
                 <span className="text-success">已导入 {created}</span>
                 <span className="text-muted-foreground">已跳过 {skipped}</span>
-                <span className={failed ? 'text-destructive' : 'text-muted-foreground'}>失败 {failed}</span>
+                <span
+                  className={
+                    failed ? 'text-destructive' : 'text-muted-foreground'
+                  }
+                >
+                  失败 {failed}
+                </span>
               </div>
               {paused > 0 && (
                 <p className="text-amber-700 dark:text-amber-400">
-                  {paused} 个环境未匹配到代理，导入后将停用。可在下方选择团队代理或明确使用本机网络。
+                  {paused}{' '}
+                  个环境未匹配到代理，导入后将停用。可在下方选择团队代理或明确使用本机网络。
                 </p>
               )}
               <div className="overflow-hidden rounded-md border">
@@ -237,13 +309,21 @@ function EnvironmentImportDialog({
                       <TableHead className="w-9">
                         <Checkbox
                           aria-label="全选可导入环境"
-                          checked={selected.length === 0 ? false : selected.length === editable.length ? true : 'indeterminate'}
+                          checked={
+                            selected.length === 0
+                              ? false
+                              : selected.length === editable.length
+                                ? true
+                                : 'indeterminate'
+                          }
                           disabled={saving || !editable.length}
-                          onCheckedChange={(value) => changeRows((row) =>
-                            row.state === 'ready' || row.state === 'failed'
-                              ? { ...row, selected: value === true }
-                              : row,
-                          )}
+                          onCheckedChange={(value) =>
+                            changeRows((row) =>
+                              row.state === 'ready' || row.state === 'failed'
+                                ? { ...row, selected: value === true }
+                                : row,
+                            )
+                          }
                         />
                       </TableHead>
                       <TableHead>行号</TableHead>
@@ -255,30 +335,41 @@ function EnvironmentImportDialog({
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {rows.slice((page - 1) * pageSize, page * pageSize).map((row) => (
-                      <PreviewRow
-                        key={row.line}
-                        row={row}
-                        proxies={state.preview.proxies}
-                        saving={saving}
-                        onChange={replaceRow}
-                      />
-                    ))}
+                    {rows
+                      .slice((page - 1) * pageSize, page * pageSize)
+                      .map((row) => (
+                        <PreviewRow
+                          key={row.line}
+                          row={row}
+                          proxies={state.preview.proxies}
+                          saving={saving}
+                          onChange={replaceRow}
+                        />
+                      ))}
                   </TableBody>
                 </Table>
                 {rows.length > pageSize && (
-                  <TablePagination currentPage={page} onPageChange={setPage} pageSize={pageSize} total={rows.length} />
+                  <TablePagination
+                    currentPage={page}
+                    onPageChange={setPage}
+                    pageSize={pageSize}
+                    total={rows.length}
+                  />
                 )}
               </div>
             </>
           )}
           <p className="text-muted-foreground">
-            文件在本机解析，仅提交所选环境配置。不会导入密码、Cookie 或二次验证密钥。
+            文件在本机解析，仅提交所选环境配置。不会导入密码、Cookie
+            或二次验证密钥。
           </p>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter className="flex-row justify-end gap-2 px-5 py-3">
           {saving ? (
-            <Button variant="outline" onClick={() => operation.current?.abort()}>
+            <Button
+              variant="outline"
+              onClick={() => operation.current?.abort()}
+            >
               当前行完成后停止
             </Button>
           ) : (
@@ -322,13 +413,16 @@ const PreviewRow = React.memo(function PreviewRow({
         <TableCell className="max-w-44 truncate" title={row.name}>
           {row.name ?? '—'}
         </TableCell>
-        <TableCell colSpan={4} className="whitespace-normal">{row.reason}</TableCell>
+        <TableCell colSpan={4} className="whitespace-normal">
+          {row.reason}
+        </TableCell>
       </TableRow>
     );
   }
   const { payload } = row;
   const created = row.state === 'created';
-  const network = payload.status === '1' ? 'paused' : String(payload.proxy_id ?? 'direct');
+  const network =
+    payload.status === '1' ? 'paused' : String(payload.proxy_id ?? 'direct');
   const tabs = payload.tabs ?? [];
   return (
     <TableRow>
@@ -337,15 +431,28 @@ const PreviewRow = React.memo(function PreviewRow({
           aria-label={payload.name}
           checked={row.selected}
           disabled={saving || created}
-          onCheckedChange={(value) => onChange({ ...row, selected: value === true })}
+          onCheckedChange={(value) =>
+            onChange({ ...row, selected: value === true })
+          }
         />
       </TableCell>
-      <TableCell className="text-muted-foreground tabular-nums">{row.line}</TableCell>
+      <TableCell className="text-muted-foreground tabular-nums">
+        {row.line}
+      </TableCell>
       <TableCell className="max-w-44">
-        <div className="truncate font-medium" title={payload.name}>{payload.name}</div>
-        {payload.environment_no && <div className="text-muted-foreground truncate">{payload.environment_no}</div>}
+        <div className="truncate font-medium" title={payload.name}>
+          {payload.name}
+        </div>
+        {payload.environment_no && (
+          <div className="text-muted-foreground truncate">
+            {payload.environment_no}
+          </div>
+        )}
         {payload.remark && (
-          <div className="text-muted-foreground truncate" title={payload.remark}>
+          <div
+            className="text-muted-foreground truncate"
+            title={payload.remark}
+          >
             {payload.remark}
           </div>
         )}
@@ -356,23 +463,35 @@ const PreviewRow = React.memo(function PreviewRow({
         )}
         {payload.fingerprint_config?.userAgent && (
           <details>
-            <summary className="text-muted-foreground cursor-pointer">UA</summary>
+            <summary className="text-muted-foreground cursor-pointer">
+              UA
+            </summary>
             <div className="break-all whitespace-normal">
               {payload.fingerprint_config.userAgent}
             </div>
           </details>
         )}
       </TableCell>
-      <TableCell className="max-w-24 truncate" title={payload.group_key ?? ''}>{payload.group_key || '未分组'}</TableCell>
+      <TableCell className="max-w-24 truncate" title={payload.group_key ?? ''}>
+        {payload.group_key || '未分组'}
+      </TableCell>
       <TableCell className="max-w-40 whitespace-normal">
         {tabs.length ? (
           <details>
-            <summary className="cursor-pointer truncate" title={tabs.join('\n')}>
-              {tabs.length > 1 && <span>({tabs.length}) </span>}{new URL(tabs[0]).host}
+            <summary
+              className="cursor-pointer truncate"
+              title={tabs.join('\n')}
+            >
+              {tabs.length > 1 && <span>({tabs.length}) </span>}
+              {new URL(tabs[0]).host}
             </summary>
-            <div className="mt-1 break-all whitespace-pre-wrap">{tabs.join('\n')}</div>
+            <div className="mt-1 break-all whitespace-pre-wrap">
+              {tabs.join('\n')}
+            </div>
           </details>
-        ) : '—'}
+        ) : (
+          '—'
+        )}
       </TableCell>
       <TableCell>
         <NativeSelect
@@ -386,13 +505,18 @@ const PreviewRow = React.memo(function PreviewRow({
               ...row,
               payload: {
                 ...payload,
-                proxy_id: value === 'direct' || value === 'paused' ? null : Number(value),
+                proxy_id:
+                  value === 'direct' || value === 'paused'
+                    ? null
+                    : Number(value),
                 status: value === 'paused' ? '1' : '0',
               },
             });
           }}
         >
-          <NativeSelectOption value="paused">停用，待配置代理</NativeSelectOption>
+          <NativeSelectOption value="paused">
+            停用，待配置代理
+          </NativeSelectOption>
           <NativeSelectOption value="direct">本机网络</NativeSelectOption>
           {proxies.map((proxy) => (
             <NativeSelectOption key={proxy.proxy_id} value={proxy.proxy_id}>
@@ -402,9 +526,15 @@ const PreviewRow = React.memo(function PreviewRow({
         </NativeSelect>
       </TableCell>
       <TableCell className="max-w-32 whitespace-normal">
-        {created ? <Badge variant="success">已导入</Badge> : row.failure
-          ? <span className="text-destructive">{row.failure}</span>
-          : row.selected ? '待导入' : '未选择'}
+        {created ? (
+          <Badge variant="success">已导入</Badge>
+        ) : row.failure ? (
+          <span className="text-destructive">{row.failure}</span>
+        ) : row.selected ? (
+          '待导入'
+        ) : (
+          '未选择'
+        )}
       </TableCell>
     </TableRow>
   );

@@ -2,11 +2,7 @@ import type { BrowserSystemValue } from './browser-system-options';
 import type { ProfileEditorForm, SystemFingerprintDefaults } from './types';
 
 export type FingerprintOperatingSystem =
-  | BrowserSystemValue
-  | 'linux'
-  | 'android'
-  | 'ios'
-  | 'chromeos';
+  BrowserSystemValue | 'linux' | 'android' | 'ios' | 'chromeos';
 
 const operatingSystemLabels: Record<FingerprintOperatingSystem, string> = {
   macos: 'macOS',

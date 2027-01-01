@@ -19,8 +19,7 @@ export async function refreshBrowserOidcSession(baseURL: string) {
   const contentType = getHeader(response.headers, 'content-type');
   const jsonResponse = contentType?.includes('application/json')
     ? (parseJsonResponseBody(response.body) as
-        | BackendResponse<{ refreshed: boolean }>
-        | BackendErrorResponse)
+        BackendResponse<{ refreshed: boolean }> | BackendErrorResponse)
     : null;
 
   if (!response.ok) {

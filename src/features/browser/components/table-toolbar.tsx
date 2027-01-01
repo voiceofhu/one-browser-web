@@ -87,7 +87,12 @@ export function BrowserTableSearchField({
   onValueChange,
 }: BrowserTableSearchFieldProps) {
   return (
-    <InputGroup className={cn('h-9 w-full max-w-64 bg-background shadow-none sm:h-7 sm:w-56 sm:flex-none', className)}>
+    <InputGroup
+      className={cn(
+        'bg-background h-9 w-full max-w-64 shadow-none sm:h-7 sm:w-56 sm:flex-none',
+        className,
+      )}
+    >
       <InputGroupAddon className="h-full py-0">
         <HugeiconsIcon icon={Search01Icon} strokeWidth={2} />
       </InputGroupAddon>

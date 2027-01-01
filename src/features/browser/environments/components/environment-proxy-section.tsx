@@ -87,12 +87,12 @@ export function RemoteProxySection({
         options={remoteProxyModeOptions}
       />
       {form.proxyMode === 'none' ? (
-        <div className="flex min-h-11 items-center gap-2 rounded-md border border-dashed border-border/80 bg-muted/10 px-3 py-2 text-xs sm:text-sm">
-          <span className="font-medium text-foreground">本机网络:</span>
-          <span className="truncate text-muted-foreground">直接连接</span>
+        <div className="border-border/80 bg-muted/10 flex min-h-11 items-center gap-2 rounded-md border border-dashed px-3 py-2 text-xs sm:text-sm">
+          <span className="text-foreground font-medium">本机网络:</span>
+          <span className="text-muted-foreground truncate">直接连接</span>
         </div>
       ) : (
-        <div className="rounded-md border border-dashed border-border/80 bg-muted/10 p-1.5">
+        <div className="border-border/80 bg-muted/10 rounded-md border border-dashed p-1.5">
           <Field data-invalid={invalid}>
             <FieldLabel className="sr-only" htmlFor="remote-env-proxy">
               已保存代理
@@ -113,7 +113,7 @@ export function RemoteProxySection({
                 ) : form.proxyId !== 'none' ? (
                   <span className="truncate">代理 #{form.proxyId}</span>
                 ) : (
-                  <span className="truncate text-muted-foreground">
+                  <span className="text-muted-foreground truncate">
                     选择已保存代理
                   </span>
                 )}
@@ -121,14 +121,14 @@ export function RemoteProxySection({
               <SelectContent
                 align="start"
                 position="popper"
-                className="max-h-72 w-[var(--radix-select-trigger-width)] rounded-md border-border/70 bg-popover/95 p-0 shadow-xl backdrop-blur"
+                className="border-border/70 bg-popover/95 max-h-72 w-[var(--radix-select-trigger-width)] rounded-md p-0 shadow-xl backdrop-blur"
               >
                 <SelectGroup className="p-1">
                   {proxies.map((proxy) => (
                     <SelectItem
                       key={proxy.proxy_id}
                       value={String(proxy.proxy_id)}
-                      className="min-h-12 px-2.5 py-1.5 text-xs focus:bg-accent/70 data-[state=checked]:bg-accent/50"
+                      className="focus:bg-accent/70 data-[state=checked]:bg-accent/50 min-h-12 px-2.5 py-1.5 text-xs"
                       textValue={proxyAddress(proxy)}
                     >
                       <ProxyOption
@@ -167,7 +167,7 @@ function ProxyLocationLine({ proxy }: { proxy: RemoteProxyResource | null }) {
     return <div className="min-h-6 px-1" />;
   }
   return (
-    <div className="flex min-h-6 min-w-0 items-center gap-1.5 px-1 py-1 text-xs text-muted-foreground">
+    <div className="text-muted-foreground flex min-h-6 min-w-0 items-center gap-1.5 px-1 py-1 text-xs">
       <ProxyMarker proxy={proxy} />
       <span className="truncate">{proxyLocation(proxy)}</span>
       <ProxyLatency proxy={proxy} />
@@ -187,8 +187,8 @@ function ProxyOption({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5 py-0.5 pr-5">
-      <div className="truncate font-medium text-foreground">{title}</div>
-      <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+      <div className="text-foreground truncate font-medium">{title}</div>
+      <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px]">
         {proxy ? <ProxyMarker proxy={proxy} /> : null}
         <span className="truncate">{description}</span>
         {proxy ? <ProxyLatency proxy={proxy} /> : null}
@@ -205,7 +205,7 @@ function ProxyRemark({ proxy }: { proxy: RemoteProxyResource }) {
   }
   return (
     <>
-      <span aria-hidden="true" className="shrink-0 text-muted-foreground/70">
+      <span aria-hidden="true" className="text-muted-foreground/70 shrink-0">
         ·
       </span>
       <Tooltip>
@@ -216,7 +216,7 @@ function ProxyRemark({ proxy }: { proxy: RemoteProxyResource }) {
           side="bottom"
           align="start"
           sideOffset={6}
-          className="max-w-80 whitespace-normal break-words"
+          className="max-w-80 break-words whitespace-normal"
         >
           {remark}
         </TooltipContent>
@@ -231,7 +231,7 @@ function ProxyLatency({ proxy }: { proxy: RemoteProxyResource }) {
   }
   return (
     <>
-      <span aria-hidden="true" className="shrink-0 text-muted-foreground/70">
+      <span aria-hidden="true" className="text-muted-foreground/70 shrink-0">
         ·
       </span>
       <span className="shrink-0 tabular-nums">
@@ -253,7 +253,7 @@ function ProxyMarker({ proxy }: { proxy: RemoteProxyResource }) {
     <HugeiconsIcon
       icon={Route02Icon}
       strokeWidth={2}
-      className={cn('size-3.5 shrink-0 text-muted-foreground')}
+      className={cn('text-muted-foreground size-3.5 shrink-0')}
     />
   );
 }

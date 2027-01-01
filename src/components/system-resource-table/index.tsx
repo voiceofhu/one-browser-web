@@ -157,7 +157,9 @@ export function SystemResourceTable({
       />
       <div className="min-h-0 flex-1 overflow-auto">
         {query.isLoading ? (
-          <ResourceTableLoading columnCount={table.getVisibleLeafColumns().length} />
+          <ResourceTableLoading
+            columnCount={table.getVisibleLeafColumns().length}
+          />
         ) : query.isError ? (
           <ResourceError
             error={query.error}

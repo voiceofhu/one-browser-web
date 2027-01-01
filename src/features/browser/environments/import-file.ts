@@ -149,15 +149,29 @@ function readText(text: string, txt: boolean) {
 // AdsPower's text template uses one key=value per line and stars between profiles.
 function readAdsText(text: string) {
   const header = [
-    'acc_id', 'id', 'name', 'group', 'remark', 'tab', 'platform',
-    'proxytype', 'proxy', 'proxyid', 'ua', 'resolution',
+    'acc_id',
+    'id',
+    'name',
+    'group',
+    'remark',
+    'tab',
+    'platform',
+    'proxytype',
+    'proxy',
+    'proxyid',
+    'ua',
+    'resolution',
   ];
   const rows: FileRow[] = [{ line: 0, cells: header }];
   const values = new Map<string, string>();
   let start = 0;
   function finish() {
     if (values.size) {
-      addRow(rows, start, header.map((field) => values.get(field) ?? ''));
+      addRow(
+        rows,
+        start,
+        header.map((field) => values.get(field) ?? ''),
+      );
       values.clear();
     }
     start = 0;

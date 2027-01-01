@@ -22,7 +22,9 @@ export function markLoginRedirect() {
 
 export function recentlyRedirected() {
   try {
-    return Date.now() - Number(sessionStorage.getItem(GUARD_KEY) ?? 0) < GUARD_MS;
+    return (
+      Date.now() - Number(sessionStorage.getItem(GUARD_KEY) ?? 0) < GUARD_MS
+    );
   } catch {
     return false;
   }

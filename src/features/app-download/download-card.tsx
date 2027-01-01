@@ -40,8 +40,7 @@ export function AppDownloadCard({
   const [recommendedTarget, setRecommendedTarget] = React.useState(() =>
     normalizeTarget(detectBrowserTargetSync()),
   );
-  const [selectedTarget, setSelectedTarget] =
-    React.useState(recommendedTarget);
+  const [selectedTarget, setSelectedTarget] = React.useState(recommendedTarget);
   const [isTargetResolved, setIsTargetResolved] = React.useState(false);
   const initialTargetRef = React.useRef(recommendedTarget);
   const platformTargets = getTargetsForPlatform(selectedTarget.platform);
@@ -146,7 +145,8 @@ export function AppDownloadCard({
               </p>
               {download ? (
                 <p className="text-muted-foreground mt-1 truncate text-[0.6875rem]">
-                  版本 {download.version || '-'} · {formatBytes(download.fileSize)} ·{' '}
+                  版本 {download.version || '-'} ·{' '}
+                  {formatBytes(download.fileSize)} ·{' '}
                   <span title={formatDateTimeTitle(download.updatedAt)}>
                     {formatDisplayDateTime(download.updatedAt)}
                   </span>
@@ -207,4 +207,3 @@ function formatBytes(value: number) {
   }
   return `${size.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
 }
-

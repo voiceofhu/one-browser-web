@@ -47,7 +47,7 @@ export function EnvironmentCell({
         {canEdit ? (
           <button
             type="button"
-            className="min-w-0 truncate text-left font-medium underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="focus-visible:ring-ring/30 min-w-0 truncate text-left font-medium underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:outline-none"
             title={environment.name}
             aria-label={`编辑环境 ${environment.name}`}
             onClick={() => onEdit(environment.environment_id)}
@@ -65,7 +65,7 @@ export function EnvironmentCell({
         <EnvironmentRuntimeBadge environment={environment} />
       </div>
       <span
-        className="truncate text-muted-foreground"
+        className="text-muted-foreground truncate"
         title={formatDateTimeTitle(environment.last_open_at)}
       >
         上次启动：
@@ -105,7 +105,7 @@ export function ProxyCell({
       {canEdit ? (
         <button
           type="button"
-          className="w-full min-w-0 truncate text-left font-medium underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+          className="focus-visible:ring-ring/30 w-full min-w-0 truncate text-left font-medium underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:outline-none"
           title={environment.proxy_name ?? undefined}
           onClick={() => onEdit(environment.environment_id)}
         >
@@ -116,7 +116,7 @@ export function ProxyCell({
           {environment.proxy_name || proxyLabel(environment.proxy_type)}
         </span>
       )}
-      <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+      <div className="text-muted-foreground flex min-w-0 items-center gap-2">
         <CountryFlag
           code={code}
           country={environment.proxy_last_check_country}
@@ -146,7 +146,7 @@ export function CreatedAtCell({
       <Tooltip>
         <TooltipTrigger asChild>
           <span
-            className="cursor-help text-xs text-muted-foreground tabular-nums"
+            className="text-muted-foreground cursor-help text-xs tabular-nums"
             tabIndex={0}
           >
             {environment.chromium_version || '跟随最新'}
@@ -160,7 +160,7 @@ export function CreatedAtCell({
       </Tooltip>
       {group ? (
         <span
-          className="max-w-28 truncate text-xs text-muted-foreground"
+          className="text-muted-foreground max-w-28 truncate text-xs"
           title={group}
         >
           {group}
@@ -256,7 +256,7 @@ export function EnvironmentRowActions({
                 aria-disabled={Boolean(deleteDisabledReason)}
                 className={
                   deleteDisabledReason
-                    ? 'cursor-not-allowed opacity-50 focus:bg-transparent focus:text-destructive'
+                    ? 'focus:text-destructive cursor-not-allowed opacity-50 focus:bg-transparent'
                     : undefined
                 }
                 onSelect={(event) => {

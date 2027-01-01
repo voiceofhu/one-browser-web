@@ -56,8 +56,10 @@ export const browserMessages = {
   '请选择 XLSX、CSV、TSV 或 TXT 文件': 'Choose an XLSX, CSV, TSV or TXT file',
   '文件大小不能超过 10 MB': 'File size cannot exceed 10 MB',
   文件中没有可读取的数据: 'No readable data in this file',
-  '文件无法解析，请检查格式或重新导出': 'Check the file format or export the file again',
-  '一次最多导入 2000 条环境，请拆分文件': 'Split the file into batches of up to 2,000 environments',
+  '文件无法解析，请检查格式或重新导出':
+    'Check the file format or export the file again',
+  '一次最多导入 2000 条环境，请拆分文件':
+    'Split the file into batches of up to 2,000 environments',
   '文件列数超过 256 列': 'File exceeds 256 columns',
   '工作簿内容过大，请拆分文件': 'Split this large workbook into smaller files',
   '请用至少六个星号分隔 TXT 中的不同环境':
@@ -73,8 +75,10 @@ export const browserMessages = {
   '名称、编号、分组或备注过长': 'Name, number, group or notes exceed the limit',
   环境重复: 'Duplicate environment',
   'UA 格式无效': 'Invalid user agent',
-  请检查登录状态和创建权限: 'Check your sign-in status and permission to create environments',
-  '创建失败，请检查配置后重试': 'Could not create environment. Check the settings and retry.',
+  请检查登录状态和创建权限:
+    'Check your sign-in status and permission to create environments',
+  '创建失败，请检查配置后重试':
+    'Could not create environment. Check the settings and retry.',
   '删除这个环境？': 'Delete this environment?',
   '将删除这个环境。此操作不可撤销。':
     'This environment will be deleted. This action cannot be undone.',

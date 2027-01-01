@@ -1,17 +1,8 @@
 export type RemoteStatusFlag = '0' | '1';
 export type RemoteProxyType =
-  | 'no_proxy'
-  | 'http'
-  | 'https'
-  | 'socks5'
-  | 'fixed_servers'
-  | 'pac_script';
+  'no_proxy' | 'http' | 'https' | 'socks5' | 'fixed_servers' | 'pac_script';
 export type RemoteProxyCheckStatus =
-  | 'unchecked'
-  | 'checking'
-  | 'ok'
-  | 'blocked'
-  | 'error';
+  'unchecked' | 'checking' | 'ok' | 'blocked' | 'error';
 
 export interface RemoteListParams {
   page?: number;
